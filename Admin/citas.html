@@ -1,160 +1,227 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Citas | Garage Evil - Administrador</title>
+    <title>Garage Evil | Citas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/css/styles.css">
-    
 </head>
 <body>
 
-<div class="admin-layout">
-    <aside class="sidebar" id="menuLateral">
+<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+    <div class="offcanvas-header d-lg-none">
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+    </div>
 
-        <div class="sidebar-header">
-            <div class="brand-logo"><span class="brand-badge">G</span><span>Garage</span> Evil</div>
+    <div class="offcanvas-body d-flex flex-column p-3">
+        <div class="d-flex align-items-center gap-2 px-2 mb-4">
+            <span class="avatar">G</span>
+            <span class="fs-5 fw-bold">Garage <span class="text-garage">Evil</span></span>
         </div>
-        <header class="admin-topbar">
-            <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-outline btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
-                    <i class="bi bi-list"></i>
+
+        <div class="d-flex align-items-center gap-2 px-2 py-3 border-top border-bottom mb-3" style="border-color:var(--garage-borde) !important;">
+            <span class="avatar">LG</span>
+            <div class="lh-sm">
+                <div class="fw-semibold">Laura Gómez</div>
+                <small class="text-secondary">Administrador</small>
+            </div>
+        </div>
+
+        <nav class="nav flex-column flex-grow-1">
+            <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Panel general</a>
+            <a href="clientes.html" class="nav-link"><i class="bi bi-people me-2"></i>Clientes</a>
+            <a href="motocicletas.html" class="nav-link"><i class="bi bi-bicycle me-2"></i>Motocicletas</a>
+            <a href="citas.html" class="nav-link active" aria-current="page"><i class="bi bi-calendar-check me-2"></i>Citas</a>
+            <a href="servicios.html" class="nav-link"><i class="bi bi-tools me-2"></i>Servicios</a>
+            <a href="categorias.html" class="nav-link"><i class="bi bi-tags me-2"></i>Categorías</a>
+            <a href="sub_cateogorias.html" class="nav-link"><i class="bi bi-diagram-3 me-2"></i>Subcategorías</a>
+            <a href="repuestos.html" class="nav-link"><i class="bi bi-gear-wide-connected me-2"></i>Repuestos</a>
+            <a href="reportes.html" class="nav-link"><i class="bi bi-graph-up me-2"></i>Reportes</a>
+        </nav>
+
+        <a href="login.html" class="btn btn-outline-light btn-sm mt-3"><i class="bi bi-box-arrow-left me-1"></i> Cerrar sesión</a>
+    </div>
+</aside>
+
+<main class="contenido">
+    <header class="d-lg-none d-flex align-items-center gap-3 p-3 border-bottom" style="border-color:var(--garage-borde) !important;">
+        <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="fw-bold">Garage <span class="text-garage">Evil</span></span>
+    </header>
+
+    <div class="container-fluid p-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <span class="text-garage small fw-semibold">Panel administrativo</span>
+                <h1 class="h2 mb-0">Gestión de citas</h1>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-garage dropdown-toggle" type="button" id="btnAgendar" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                    <i class="bi bi-plus-lg me-1"></i> Agendar cita
                 </button>
-                <div class="user-chip px-4 py-3 border-bottom">
-                    <span class="avatar-square">LG</span>
-                    <div class="avatar">
-                        <div class="user-chip-name">Laura Gómez</div>
-                        <div class="user-chip-role">Administrador</div>
+                <form class="dropdown-menu dropdown-menu-end p-3" id="formAgendar" style="width:min(380px,calc(100vw - 32px));" aria-labelledby="btnAgendar" novalidate>
+                    <h2 class="h6 mb-3">Nueva cita</h2>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="dcCliente">Cliente</label>
+                        <input type="text" class="form-control form-control-sm" id="dcCliente" list="listaClientes" placeholder="Nombre del cliente">
                     </div>
-                </div>
-            </div>    
-        </header>
-        
-        <nav class="sidebar-nav">
-                <a href="dashboard.html" class="sidebar-link active"><span class="nav-code">PG</span> PANEL GENERAL</a>
-                <a href="clientes.html" class="sidebar-link"><span class="nav-code">CL</span> CLIENTES</a>
-                <a href="motocicletas.html" class="sidebar-link"><span class="nav-code">MT</span> MOTOCICLETAS</a>
-                <a href="citas.html" class="sidebar-link"><span class="nav-code">CI</span> CITAS</a>
-                <a href="servicios.html" class="sidebar-link"><span class="nav-code">SE</span> SERVICIOS</a>
-                <a href="categorias.html" class="sidebar-link"><span class="nav-code">CA</span> CATEGORÍAS</a>
-                <a href="sub_cateogorias.html" class="sidebar-link"><span class="nav-code">SC</span> SUBCATEGORÍAS</a>
-                <a href="repuestos.html" class="sidebar-link"><span class="nav-code">RP</span> REPUESTOS</a>
-                <a href="reportes.html" class="sidebar-link"><span class="nav-code">RE</span> REPORTES</a>
-            </nav>
-        <div class="sidebar-footer">
-            <a href="login.html" class="btn btn-outline btn-sm btn-block"><i class="bi bi-box-arrow-left"></i> Cerrar sesión</a>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small mb-1" for="dcTelefono">Teléfono</label>
+                            <input type="tel" class="form-control form-control-sm" id="dcTelefono" inputmode="numeric" placeholder="3001234567">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small mb-1" for="dcPlaca">Placa</label>
+                            <input type="text" class="form-control form-control-sm text-uppercase" id="dcPlaca" maxlength="7" placeholder="ABC-123">
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="dcMoto">Motocicleta</label>
+                        <input type="text" class="form-control form-control-sm" id="dcMoto" placeholder="Honda CB500F">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="dcServicio">Servicio</label>
+                        <select class="form-select form-select-sm" id="dcServicio"></select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="dcMecanico">Mecánico</label>
+                        <select class="form-select form-select-sm" id="dcMecanico"></select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label small mb-1" for="dcFecha">Fecha</label>
+                            <input type="date" class="form-control form-control-sm" id="dcFecha">
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small mb-1" for="dcHora">Hora</label>
+                            <select class="form-select form-select-sm" id="dcHora"></select>
+                        </div>
+                    </div>
+                    <p class="small text-danger mb-2" id="dcError" role="alert"></p>
+                    <button type="submit" class="btn btn-garage btn-sm w-100">Agendar cita</button>
+                </form>
+            </div>
         </div>
-    </aside>
 
-    <main class="admin-main">
-        <div class="admin-content">
+        <div id="aviso" class="mb-3"></div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-                <div>
-                    <span class="eyebrow">Panel administrativo</span>
-                    <h1>Gestión de Citas</h1>
-                </div>
-                <button type="button" class="btn btn-primary" id="btnNueva">
-                    <i class="bi bi-plus-lg"></i> Nueva cita
-                </button>
-            </div>
-
-            <div id="aviso" class="mb-3"></div>
-            <div class="kpi-grid">
-                <div class="kpi-card">
-                    <div class="kpi-label">Citas de hoy</div>
-                    <div class="kpi-value text-purple-solid" id="kpiHoy">4</div>
-                    <div class="kpi-sub">Programadas para hoy</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">Pendientes</div>
-                    <div class="kpi-value" id="kpiPendientes">6</div>
-                    <div class="kpi-sub">Por confirmar</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">En progreso</div>
-                    <div class="kpi-value" id="kpiProgreso">15</div>
-                    <div class="kpi-sub">En el taller ahora</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">Completadas</div>
-                    <div class="kpi-value" id="kpiCompletadas">104</div>
-                    <div class="kpi-sub">Total histórico</div>
-                </div>
-            </div>
-
-            
-            <div class="dashboard-split mb-4">
-                <div class="panel-box">
-                    <div class="panel-box-header">
-                        <span class="panel-box-title">Citas de hoy</span>
-                        <span class="text-muted small" id="fechaHoy">4</span>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-calendar-event"></i></div>
+                    <div>
+                        <div class="text-secondary small">Citas de hoy</div>
+                        <div class="fs-3 fw-bold text-garage" id="kpiHoy">4</div>
+                        <div class="text-secondary small">Programadas para hoy</div>
                     </div>
-                    <div id="listaHoy"></div>
-                </div>
-
-                <div class="panel-box">
-                    <div class="panel-box-header"><span class="panel-box-title">Resumen de estados</span></div>
-                    <div id="barrasEstado"></div>
-                </div>
+                </div></div>
             </div>
-
-           
-            <div class="table-toolbar">
-                <div class="d-flex flex-wrap gap-2 flex-grow-1">
-                    <div class="search-box">
-                        <input type="search" class="form-control" id="buscar" placeholder="Buscar cliente, placa o servicio...">
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-hourglass-split"></i></div>
+                    <div>
+                        <div class="text-secondary small">Pendientes</div>
+                        <div class="fs-3 fw-bold" id="kpiPendientes">6</div>
+                        <div class="text-secondary small">Por confirmar</div>
                     </div>
-                    <select class="form-select w-auto" id="filtroEstado" aria-label="Estado">
-                        <option value="">Todos los estados</option>
-                        <option>Pendiente</option><option>Confirmada</option><option>En progreso</option>
-                        <option>Completada</option><option>Cancelada</option>
-                    </select>
-                    <select class="form-select w-auto" id="filtroMecanico" aria-label="Mecánico">
-                        <option value="">Todos los mecánicos</option>
-                    </select>
-                    <input type="date" class="form-control w-auto" id="filtroFecha" aria-label="Fecha">
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" id="btnLimpiar"><i class="bi bi-x-circle"></i> Limpiar</button>
+                </div></div>
             </div>
-            <div class="table-wrapper">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Fecha</th>
-                            <th>Cliente</th>
-                            <th>Motocicleta</th>
-                            <th>Servicio</th>
-                            <th>Mecánico</th>
-                            <th>Estado</th>
-                            <th class="text-end">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tablaCitas"></tbody>
-                </table>
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-wrench-adjustable"></i></div>
+                    <div>
+                        <div class="text-secondary small">En progreso</div>
+                        <div class="fs-3 fw-bold" id="kpiProgreso">15</div>
+                        <div class="text-secondary small">En el taller ahora</div>
+                    </div>
+                </div></div>
             </div>
-            <div class="d-flex justify-content-between align-items-center mt-3">
-                <p class="text-muted small mb-0" id="contador"></p>
-                <p class="text-muted small mb-0" id="vacio" style="display:none;">No hay citas que coincidan con los filtros.</p>
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-check2-circle"></i></div>
+                    <div>
+                        <div class="text-secondary small">Completadas</div>
+                        <div class="fs-3 fw-bold" id="kpiCompletadas">104</div>
+                        <div class="text-secondary small">Total histórico</div>
+                    </div>
+                </div></div>
             </div>
-
         </div>
-    </main>
-</div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold">Citas de hoy</span>
+                        <span class="text-secondary small" id="fechaHoy">4</span>
+                    </div>
+                    <div class="card-body" id="listaHoy"></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card h-100">
+                    <div class="card-header fw-semibold">Resumen de estados</div>
+                    <div class="card-body" id="barrasEstado"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+            <input type="search" class="form-control w-auto flex-grow-1" style="min-width:220px;max-width:340px;" id="buscar" placeholder="Buscar cliente, placa o servicio...">
+            <select class="form-select w-auto" id="filtroEstado" aria-label="Estado">
+                <option value="">Todos los estados</option>
+                <option>Pendiente</option><option>Confirmada</option><option>En progreso</option>
+                <option>Completada</option><option>Cancelada</option>
+            </select>
+            <select class="form-select w-auto" id="filtroMecanico" aria-label="Mecánico">
+                <option value="">Todos los mecánicos</option>
+            </select>
+            <input type="date" class="form-control w-auto" id="filtroFecha" aria-label="Fecha">
+            <button type="button" class="btn btn-outline-light btn-sm ms-auto" id="btnLimpiar"><i class="bi bi-x-circle me-1"></i> Limpiar</button>
+        </div>
+
+        <div class="table-responsive card">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Motocicleta</th>
+                        <th>Servicio</th>
+                        <th>Mecánico</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCitas"></tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <p class="text-secondary small mb-0" id="contador"></p>
+            <p class="text-secondary small mb-0" id="vacio" style="display:none;">No hay citas que coincidan con los filtros.</p>
+        </div>
+
+    </div>
+</main>
+
 <div class="modal fade" id="modalCita" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="tituloModal">Nueva cita</h4>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
 
             <form id="formCita" novalidate>
                 <div class="modal-body">
                     <input type="hidden" id="citaId">
-
-                    <div class="form-row">
-                        <div class="form-group">
+                    <div class="row g-3">
+                        <div class="col-md-6">
                             <label class="form-label" for="cliente">Cliente</label>
                             <input type="text" class="form-control" id="cliente" list="listaClientes" placeholder="Nombre del cliente" required>
                             <datalist id="listaClientes">
@@ -162,25 +229,21 @@
                                 <option value="Julián Pérez"><option value="Sofía Herrera">
                             </datalist>
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="telefono">Teléfono</label>
                             <input type="tel" class="form-control" id="telefono" inputmode="numeric" placeholder="3001234567">
                         </div>
-                    </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="moto">Motocicleta</label>
                             <input type="text" class="form-control" id="moto" placeholder="Honda CB500F" required>
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="placa">Placa</label>
-                            <input type="text" class="form-control" id="placa" placeholder="ABC-123" maxlength="7" style="text-transform:uppercase;" required>
+                            <input type="text" class="form-control text-uppercase" id="placa" placeholder="ABC-123" maxlength="7" required>
                         </div>
-                    </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="servicio">Servicio</label>
                             <select class="form-select" id="servicio" required>
                                 <option value="">Selecciona un servicio</option>
@@ -190,18 +253,16 @@
                                 <option>Diagnóstico eléctrico</option>
                             </select>
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="mecanico">Mecánico asignado</label>
                             <select class="form-select" id="mecanico" required></select>
                         </div>
-                    </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="fecha">Fecha</label>
                             <input type="date" class="form-control" id="fecha" required>
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="hora">Hora</label>
                             <select class="form-select" id="hora" required>
                                 <option value="">Hora</option>
@@ -209,191 +270,412 @@
                                 <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
                             </select>
                         </div>
-                    </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="estado">Estado</label>
                             <select class="form-select" id="estado">
                                 <option>Pendiente</option><option>Confirmada</option><option>En progreso</option>
                                 <option>Completada</option><option>Cancelada</option>
                             </select>
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6">
                             <label class="form-label" for="notas">Observaciones</label>
                             <input type="text" class="form-control" id="notas" maxlength="200" placeholder="Opcional">
                         </div>
                     </div>
 
-                    <p class="small mb-0" id="errorForm" style="color:var(--status-danger-text);"></p>
+                    <p class="small text-danger mt-3 mb-0" id="errorForm" role="alert"></p>
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary" id="btnGuardar">Guardar cita</button>
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-garage" id="btnGuardar">Guardar cita</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloEliminar" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Eliminar cita</h4>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                <h4 class="modal-title fs-5" id="tituloEliminar">Eliminar cita</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
                 <p class="mb-0" id="textoEliminar"></p>
-                <p class="text-muted small mt-2 mb-0">Esta acción no se puede deshacer.</p>
+                <p class="text-secondary small mt-2 mb-0">Esta acción no se puede deshacer.</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline btn-sm" data-bs-dismiss="modal">Volver</button>
-                <button type="button" class="btn btn-primary btn-sm" id="btnConfirmarEliminar" style="background:var(--status-danger-text);border-color:var(--status-danger-text);">Eliminar</button>
+                <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Volver</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnConfirmarEliminar">Eliminar</button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="drawer-backdrop" id="drawer">
-    <div class="drawer-panel">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="drawer" aria-labelledby="dServicio" style="--bs-offcanvas-bg:var(--garage-superficie);">
+    <div class="offcanvas-header align-items-start">
         <div>
-            <div class="d-flex justify-content-between align-items-start mb-4">
-                <div>
-                    <span class="eyebrow">Detalle de la cita</span>
-                    <h3 id="dServicio" class="mb-0"></h3>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" id="cerrarDrawer" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
-            </div>
-
-            <div class="mb-4" id="dEstado"></div>
-
-            <div class="panel-box">
-                <div class="activity-item"><span class="text-muted">Cliente</span><strong id="dCliente"></strong></div>
-                <div class="activity-item"><span class="text-muted">Teléfono</span><strong id="dTelefono"></strong></div>
-                <div class="activity-item"><span class="text-muted">Motocicleta</span><strong id="dMoto"></strong></div>
-                <div class="activity-item"><span class="text-muted">Fecha</span><strong id="dFecha"></strong></div>
-                <div class="activity-item"><span class="text-muted">Hora</span><strong id="dHora"></strong></div>
-                <div class="activity-item"><span class="text-muted">Mecánico</span><strong id="dMecanico"></strong></div>
-                <div class="activity-item d-block">
-                    <div class="text-muted mb-1">Observaciones</div>
-                    <div id="dNotas"></div>
-                </div>
-            </div>
+            <span class="text-garage small fw-semibold">Detalle de la cita</span>
+            <h3 id="dServicio" class="h5 mb-0"></h3>
         </div>
+        <button type="button" class="btn-close" id="cerrarDrawer" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
 
-        <div class="d-flex flex-column gap-2 mt-4">
-            <button type="button" class="btn btn-primary btn-block" id="btnEditar"><i class="bi bi-pencil"></i> Editar cita</button>
-            <button type="button" class="btn btn-outline btn-block" id="btnEliminarDrawer" style="color:var(--status-danger-text);"><i class="bi bi-trash"></i> Eliminar cita</button>
+    <div class="offcanvas-body d-flex flex-column">
+        <div class="mb-3" id="dEstado"></div>
+
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Cliente</span><strong id="dCliente"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Teléfono</span><strong id="dTelefono"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Motocicleta</span><strong id="dMoto"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Fecha</span><strong id="dFecha"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Hora</span><strong id="dHora"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Mecánico</span><strong id="dMecanico"></strong></li>
+            <li class="list-group-item">
+                <div class="text-secondary mb-1">Observaciones</div>
+                <div id="dNotas"></div>
+            </li>
+        </ul>
+
+        <div class="d-grid gap-2 mt-auto pt-4">
+            <button type="button" class="btn btn-garage" id="btnEditar"><i class="bi bi-pencil me-1"></i> Editar cita</button>
+            <button type="button" class="btn btn-outline-danger" id="btnEliminarDrawer"><i class="bi bi-trash me-1"></i> Eliminar cita</button>
         </div>
     </div>
-    
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-/* ============ 5 CLIENTES DE EJEMPLO ============ */
-let clientes = [
-    { id: 1, nombre: 'Carlos Morales', documento: '1020345678', correo: 'carlos.morales@correo.com', telefono: '3001234567', ciudad: 'Bogotá', estado: 'Activo',   moto: 'Honda CB500F',  placa: 'ABC-123' },
-    { id: 2, nombre: 'Andrea Rojas',   documento: '1032456789', correo: 'andrea.rojas@correo.com',   telefono: '3109876543', ciudad: 'Bogotá', estado: 'Activo',   moto: 'Yamaha MT-03',  placa: 'MTR-031' },
-    { id: 3, nombre: 'Julián Pérez',   documento: '80123456',   correo: 'julian.perez@correo.com',   telefono: '3201112233', ciudad: 'Soacha', estado: 'Activo',   moto: 'Kawasaki Z400', placa: 'KLM-456' },
-    { id: 4, nombre: 'Sofía Herrera',  documento: '1018765432', correo: 'sofia.herrera@correo.com',  telefono: '3153334455', ciudad: 'Chía',   estado: 'Activo',   moto: 'Suzuki Gixxer', placa: 'PQR-321' },
-    { id: 5, nombre: 'Miguel Torres',  documento: '79456123',   correo: 'miguel.torres@correo.com',  telefono: '3174445566', ciudad: 'Bogotá', estado: 'Inactivo', moto: 'Honda XR150L',  placa: 'HXR-150' }
-];
-let siguienteId = 6;
+/* =============================================
+   Garage Evil - Script de citas (datos de ejemplo)
+   Requiere citas.html y Bootstrap JS cargado antes.
+   ============================================= */
+(function () {
+    'use strict';
 
-const $ = (id) => document.getElementById(id);
-const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const iniciales = (n) => n.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
-const campos = ['nombre','documento','correo','telefono','ciudad','estado','moto','placa'];
+    // ---------- Datos de ejemplo ----------
+    const MECANICOS = ['Luis Ortiz', 'Marta Vega', 'Pedro Cano'];
+    const ESTADOS = ['Pendiente', 'Confirmada', 'En progreso', 'Completada', 'Cancelada'];
+    const CLASE_ESTADO = {
+        'Pendiente': 'text-bg-warning',
+        'Confirmada': 'text-bg-info',
+        'En progreso': 'text-bg-primary',
+        'Completada': 'text-bg-success',
+        'Cancelada': 'text-bg-danger'
+    };
 
-/* ============ TABLA + KPIs ============ */
-function pintar() {
-    const t = $('buscar').value.trim().toLowerCase(), e = $('filtroEstado').value;
-    const lista = clientes.filter(c => (!e || c.estado === e) &&
-        (c.nombre + ' ' + c.documento + ' ' + c.placa).toLowerCase().includes(t));
+    // Fecha local en formato AAAA-MM-DD, con desplazamiento en días respecto a hoy
+    function fechaISO(dias) {
+        const d = new Date();
+        d.setDate(d.getDate() + dias);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
-    $('tablaClientes').innerHTML = lista.map(c => `
-        <tr data-id="${c.id}">
-            <td>
-                <div class="d-flex align-items-center gap-3">
-                    <span class="avatar-circle">${iniciales(c.nombre)}</span>
-                    <div><strong>${esc(c.nombre)}</strong><br><small class="text-muted">${esc(c.ciudad)}</small></div>
-                </div>
-            </td>
-            <td>CC ${esc(c.documento)}</td>
-            <td>${esc(c.correo)}<br><small class="text-muted">${esc(c.telefono)}</small></td>
-            <td>${c.moto ? `${esc(c.moto)} <small class="text-muted">· ${esc(c.placa)}</small>` : '<span class="text-muted">Sin moto</span>'}</td>
-            <td><span class="badge ${c.estado === 'Activo' ? 'badge-success' : 'badge-danger'}">${c.estado}</span></td>
-            <td class="text-end text-nowrap">
-                <button type="button" class="btn btn-outline btn-sm" data-accion="editar" title="Editar"><i class="bi bi-pencil"></i></button>
-                <button type="button" class="btn btn-outline btn-sm" data-accion="eliminar" title="Eliminar" style="color:var(--status-danger-text);"><i class="bi bi-trash"></i></button>
-            </td>
-        </tr>`).join('');
+    let citas = [
+        { id: 1,  cliente: 'Carlos Morales', telefono: '3001234567', moto: 'Honda CB500F',     placa: 'ABC-123', servicio: 'Mantenimiento general', mecanico: 'Luis Ortiz',  fecha: fechaISO(0),  hora: '08:00', estado: 'Confirmada',  notas: 'Revisar ruido en el motor' },
+        { id: 2,  cliente: 'Andrea Rojas',   telefono: '3109876543', moto: 'Yamaha MT-07',     placa: 'DEF-456', servicio: 'Cambio de aceite',      mecanico: 'Marta Vega',  fecha: fechaISO(0),  hora: '09:00', estado: 'En progreso', notas: '' },
+        { id: 3,  cliente: 'Julián Pérez',   telefono: '3205551122', moto: 'Suzuki GN125',     placa: 'GHI-789', servicio: 'Revisión de frenos',    mecanico: 'Pedro Cano',  fecha: fechaISO(0),  hora: '10:00', estado: 'Pendiente',   notas: 'Frena torcido' },
+        { id: 4,  cliente: 'Sofía Herrera',  telefono: '3157778899', moto: 'Kawasaki Z400',    placa: 'JKL-012', servicio: 'Cambio de llantas',     mecanico: 'Luis Ortiz',  fecha: fechaISO(0),  hora: '14:00', estado: 'Confirmada',  notas: 'Trae las llantas nuevas' },
+        { id: 5,  cliente: 'Diego Ramírez',  telefono: '3012223344', moto: 'Bajaj Pulsar 200', placa: 'MNO-345', servicio: 'Ajuste de cadena',      mecanico: 'Marta Vega',  fecha: fechaISO(1),  hora: '08:00', estado: 'Pendiente',   notas: '' },
+        { id: 6,  cliente: 'Valentina Ruiz', telefono: '3226667788', moto: 'KTM Duke 390',     placa: 'PQR-678', servicio: 'Diagnóstico eléctrico', mecanico: 'Pedro Cano',  fecha: fechaISO(1),  hora: '11:00', estado: 'Pendiente',   notas: 'No enciende en frío' },
+        { id: 7,  cliente: 'Camilo Torres',  telefono: '3183334455', moto: 'AKT NKD 125',      placa: 'STU-901', servicio: 'Cambio de pastillas',   mecanico: 'Luis Ortiz',  fecha: fechaISO(2),  hora: '15:00', estado: 'Confirmada',  notas: '' },
+        { id: 8,  cliente: 'Laura Mejía',    telefono: '3119990011', moto: 'Honda XR150L',     placa: 'VWX-234', servicio: 'Mantenimiento general', mecanico: 'Marta Vega',  fecha: fechaISO(3),  hora: '09:00', estado: 'Pendiente',   notas: '' },
+        { id: 9,  cliente: 'Esteban Gil',    telefono: '3024445566', moto: 'Yamaha FZ 2.0',    placa: 'YZA-567', servicio: 'Cambio de aceite',      mecanico: 'Pedro Cano',  fecha: fechaISO(-1), hora: '10:00', estado: 'Completada',  notas: 'Se cambió filtro' },
+        { id: 10, cliente: 'Mariana Soto',   telefono: '3148889900', moto: 'Suzuki Gixxer',    placa: 'BCD-890', servicio: 'Revisión de frenos',    mecanico: 'Luis Ortiz',  fecha: fechaISO(-2), hora: '16:00', estado: 'Completada',  notas: '' },
+        { id: 11, cliente: 'Andrés Cárdenas',telefono: '3171112233', moto: 'Honda CB190R',     placa: 'EFG-123', servicio: 'Cambio de llantas',     mecanico: 'Marta Vega',  fecha: fechaISO(-3), hora: '11:00', estado: 'Completada',  notas: '' },
+        { id: 12, cliente: 'Paula Ortega',   telefono: '3216543210', moto: 'Yamaha XTZ 250',   placa: 'HIJ-456', servicio: 'Ajuste de cadena',      mecanico: 'Pedro Cano',  fecha: fechaISO(-1), hora: '14:00', estado: 'Cancelada',   notas: 'El cliente no pudo asistir' }
+    ];
+    let siguienteId = citas.length + 1;
+    let citaSeleccionada = null;
 
-    $('contador').textContent = lista.length ? `Mostrando ${lista.length} de ${clientes.length} clientes` : 'No hay clientes que coincidan.';
-    const pad = (x) => String(x).padStart(2, '0');
-    $('kpiTotal').textContent = pad(clientes.length);
-    $('kpiActivos').textContent = pad(clientes.filter(c => c.estado === 'Activo').length);
-    $('kpiInactivos').textContent = pad(clientes.filter(c => c.estado === 'Inactivo').length);
-}
+    // ---------- Utilidades ----------
+    const $ = (id) => document.getElementById(id);
 
-function avisar(msg) {
-    $('aviso').innerHTML = `<div class="panel-box py-2"><span class="badge badge-success me-2">Listo</span>${esc(msg)}</div>`;
-    setTimeout(() => $('aviso').innerHTML = '', 3500);
-}
+    function esc(texto) {
+        const d = document.createElement('div');
+        d.textContent = texto == null ? '' : String(texto);
+        return d.innerHTML;
+    }
 
-/* ============ FORMULARIO ============ */
-function abrirForm(c) {
-    $('formCliente').reset();
-    $('errorForm').textContent = '';
-    $('clienteId').value = c ? c.id : '';
-    $('tituloForm').textContent = c ? 'Editar cliente' : 'Nuevo cliente';
-    if (c) campos.forEach(k => $(k).value = c[k]);
-    $('panelForm').open = true;
-    $('panelForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-function cerrarForm() { $('panelForm').open = false; $('tituloForm').textContent = 'Nuevo cliente'; }
+    function formatoFecha(iso) {
+        if (!iso) return '';
+        const [a, m, d] = iso.split('-');
+        return d + '/' + m + '/' + a;
+    }
 
-$('btnNuevo').addEventListener('click', () => { $('formCliente').reset(); $('clienteId').value = ''; $('errorForm').textContent = ''; $('tituloForm').textContent = 'Nuevo cliente'; });
-$('btnCancelar').addEventListener('click', cerrarForm);
+    function insignia(estado) {
+        return '<span class="badge ' + (CLASE_ESTADO[estado] || 'text-bg-secondary') + '">' + esc(estado) + '</span>';
+    }
 
-$('formCliente').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = {}; campos.forEach(k => d[k] = $(k).value.trim());
-    d.placa = d.placa.toUpperCase();
-    const id = +$('clienteId').value;
+    function mostrarAviso(texto, tipo) {
+        $('aviso').innerHTML =
+            '<div class="alert alert-' + (tipo || 'success') + ' alert-dismissible fade show" role="alert">' +
+            esc(texto) +
+            '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button></div>';
+    }
 
-    if (!d.nombre || !d.documento || !d.correo || !d.telefono || !d.ciudad) { $('errorForm').textContent = 'Completa los campos obligatorios.'; return; }
-    if (!/^\d{5,12}$/.test(d.documento))   { $('errorForm').textContent = 'El documento debe tener solo números (5 a 12 dígitos).'; return; }
-    if (!/^3\d{9}$/.test(d.telefono))      { $('errorForm').textContent = 'El celular debe tener 10 dígitos y empezar por 3.'; return; }
-    if (!/^\S+@\S+\.\S+$/.test(d.correo))  { $('errorForm').textContent = 'El correo no es válido.'; return; }
-    if (clientes.some(c => c.id !== id && c.documento === d.documento)) { $('errorForm').textContent = 'Ya existe un cliente con ese documento.'; return; }
-    if ((d.moto && !d.placa) || (!d.moto && d.placa)) { $('errorForm').textContent = 'Escribe la moto y su placa, o deja ambas vacías.'; return; }
+    // ---------- Selects de mecánicos ----------
+    function llenarMecanicos() {
+        $('filtroMecanico').innerHTML = '<option value="">Todos los mecánicos</option>' +
+            MECANICOS.map((m) => '<option>' + esc(m) + '</option>').join('');
+        $('mecanico').innerHTML = '<option value="">Selecciona un mecánico</option>' +
+            MECANICOS.map((m) => '<option>' + esc(m) + '</option>').join('');
+    }
 
-    if (id) { Object.assign(clientes.find(c => c.id === id), d); avisar('Cliente actualizado.'); }
-    else    { clientes.push({ id: siguienteId++, ...d });         avisar('Cliente creado.'); }
-    cerrarForm(); pintar();
-});
+    // ---------- Indicadores, citas de hoy y resumen ----------
+    function renderResumen() {
+        const hoy = fechaISO(0);
+        const contar = (estado) => citas.filter((c) => c.estado === estado).length;
+        const citasHoy = citas.filter((c) => c.fecha === hoy);
 
-/* ============ EDITAR / ELIMINAR ============ */
-$('tablaClientes').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-accion]'); if (!btn) return;
-    const c = clientes.find(x => x.id === +btn.closest('tr').dataset.id);
-    if (btn.dataset.accion === 'editar') abrirForm(c);
-    else if (confirm(`¿Eliminar a ${c.nombre}?`)) { clientes = clientes.filter(x => x.id !== c.id); pintar(); avisar('Cliente eliminado.'); }
-});
+        $('kpiHoy').textContent = citasHoy.length;
+        $('kpiPendientes').textContent = contar('Pendiente');
+        $('kpiProgreso').textContent = contar('En progreso');
+        $('kpiCompletadas').textContent = contar('Completada');
 
-$('buscar').addEventListener('input', pintar);
-$('filtroEstado').addEventListener('change', pintar);
+        $('fechaHoy').textContent = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
 
-/* Menú lateral en celular */
-$('btnMenu').addEventListener('click', () => $('menuLateral').classList.toggle('open'));
-document.querySelector('.admin-main').addEventListener('click', (e) => {
-    if (!e.target.closest('#btnMenu')) $('menuLateral').classList.remove('open');
-});
+        const ordenadas = citasHoy.slice().sort((a, b) => a.hora.localeCompare(b.hora));
+        $('listaHoy').innerHTML = ordenadas.length
+            ? '<ul class="list-group list-group-flush">' + ordenadas.map((c) =>
+                '<li class="list-group-item d-flex justify-content-between align-items-center gap-2">' +
+                    '<div><strong>' + esc(c.hora) + '</strong> · ' + esc(c.cliente) +
+                    '<div class="text-secondary small">' + esc(c.servicio) + ' · ' + esc(c.moto) + '</div></div>' +
+                    insignia(c.estado) +
+                '</li>').join('') + '</ul>'
+            : '<p class="text-secondary mb-0">No hay citas programadas para hoy.</p>';
 
-pintar();
+        const total = citas.length || 1;
+        $('barrasEstado').innerHTML = ESTADOS.map((e) => {
+            const n = contar(e);
+            const pct = Math.round((n / total) * 100);
+            return '<div class="mb-3">' +
+                '<div class="d-flex justify-content-between small mb-1"><span>' + e + '</span><span class="text-secondary">' + n + '</span></div>' +
+                '<div class="progress" role="progressbar" aria-label="' + e + '" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" style="height:8px;">' +
+                '<div class="progress-bar" style="width:' + pct + '%;background-color:var(--garage-morado);"></div></div></div>';
+        }).join('');
+    }
+
+    // ---------- Tabla con filtros ----------
+    function citasFiltradas() {
+        const q = $('buscar').value.trim().toLowerCase();
+        const estado = $('filtroEstado').value;
+        const mecanico = $('filtroMecanico').value;
+        const fecha = $('filtroFecha').value;
+
+        return citas
+            .filter((c) =>
+                (!q || (c.cliente + ' ' + c.placa + ' ' + c.servicio + ' ' + c.moto).toLowerCase().includes(q)) &&
+                (!estado || c.estado === estado) &&
+                (!mecanico || c.mecanico === mecanico) &&
+                (!fecha || c.fecha === fecha))
+            .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+    }
+
+    function renderTabla() {
+        const lista = citasFiltradas();
+        $('tablaCitas').innerHTML = lista.map((c) =>
+            '<tr>' +
+                '<td>' + formatoFecha(c.fecha) + '<div class="text-secondary small">' + esc(c.hora) + '</div></td>' +
+                '<td><div class="d-flex align-items-center gap-2"><span class="avatar">' +
+                    esc(c.cliente.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()) + '</span>' + esc(c.cliente) + '</div></td>' +
+                '<td>' + esc(c.moto) + '<div class="text-secondary small">' + esc(c.placa) + '</div></td>' +
+                '<td>' + esc(c.servicio) + '</td>' +
+                '<td>' + esc(c.mecanico) + '</td>' +
+                '<td>' + insignia(c.estado) + '</td>' +
+                '<td class="text-end text-nowrap">' +
+                    '<button type="button" class="btn btn-outline-light btn-sm me-1" data-accion="ver" data-id="' + c.id + '" aria-label="Ver detalle"><i class="bi bi-eye"></i></button>' +
+                    '<button type="button" class="btn btn-outline-light btn-sm me-1" data-accion="editar" data-id="' + c.id + '" aria-label="Editar"><i class="bi bi-pencil"></i></button>' +
+                    '<button type="button" class="btn btn-outline-danger btn-sm" data-accion="eliminar" data-id="' + c.id + '" aria-label="Eliminar"><i class="bi bi-trash"></i></button>' +
+                '</td>' +
+            '</tr>').join('');
+
+        $('contador').textContent = 'Mostrando ' + lista.length + ' de ' + citas.length + ' citas';
+        $('vacio').style.display = lista.length ? 'none' : 'block';
+    }
+
+    function renderTodo() {
+        renderResumen();
+        renderTabla();
+    }
+
+    // ---------- Modales y panel de detalle ----------
+    const modalCita = new bootstrap.Modal($('modalCita'));
+    const modalEliminar = new bootstrap.Modal($('modalEliminar'));
+    const drawer = new bootstrap.Offcanvas($('drawer'));
+
+    function buscar(id) {
+        return citas.find((c) => c.id === Number(id));
+    }
+
+    function abrirFormulario(cita) {
+        $('errorForm').textContent = '';
+        $('formCita').reset();
+        $('citaId').value = cita ? cita.id : '';
+        $('tituloModal').textContent = cita ? 'Editar cita' : 'Nueva cita';
+        if (cita) {
+            ['cliente', 'telefono', 'moto', 'placa', 'servicio', 'mecanico', 'fecha', 'hora', 'estado', 'notas']
+                .forEach((campo) => { $(campo).value = cita[campo]; });
+        } else {
+            $('fecha').value = fechaISO(0);
+        }
+        modalCita.show();
+    }
+
+    function abrirDetalle(cita) {
+        citaSeleccionada = cita;
+        $('dServicio').textContent = cita.servicio;
+        $('dEstado').innerHTML = insignia(cita.estado);
+        $('dCliente').textContent = cita.cliente;
+        $('dTelefono').textContent = cita.telefono || '—';
+        $('dMoto').textContent = cita.moto + ' (' + cita.placa + ')';
+        $('dFecha').textContent = formatoFecha(cita.fecha);
+        $('dHora').textContent = cita.hora;
+        $('dMecanico').textContent = cita.mecanico;
+        $('dNotas').textContent = cita.notas || 'Sin observaciones.';
+        drawer.show();
+    }
+
+    function pedirEliminar(cita) {
+        citaSeleccionada = cita;
+        $('textoEliminar').textContent = '¿Eliminar la cita de ' + cita.cliente + ' (' + cita.servicio + ', ' + formatoFecha(cita.fecha) + ')?';
+        modalEliminar.show();
+    }
+
+    // ---------- Eventos ----------
+    $('tablaCitas').addEventListener('click', (e) => {
+        const boton = e.target.closest('button[data-accion]');
+        if (!boton) return;
+        const cita = buscar(boton.dataset.id);
+        if (!cita) return;
+        if (boton.dataset.accion === 'ver') abrirDetalle(cita);
+        if (boton.dataset.accion === 'editar') abrirFormulario(cita);
+        if (boton.dataset.accion === 'eliminar') pedirEliminar(cita);
+    });
+
+    $('btnEditar').addEventListener('click', () => {
+        if (!citaSeleccionada) return;
+        drawer.hide();
+        abrirFormulario(citaSeleccionada);
+    });
+
+    $('btnEliminarDrawer').addEventListener('click', () => {
+        if (!citaSeleccionada) return;
+        drawer.hide();
+        pedirEliminar(citaSeleccionada);
+    });
+
+    $('btnConfirmarEliminar').addEventListener('click', () => {
+        if (!citaSeleccionada) return;
+        citas = citas.filter((c) => c.id !== citaSeleccionada.id);
+        modalEliminar.hide();
+        mostrarAviso('Cita eliminada.', 'warning');
+        citaSeleccionada = null;
+        renderTodo();
+    });
+
+    $('formCita').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const datos = {
+            cliente: $('cliente').value.trim(),
+            telefono: $('telefono').value.trim(),
+            moto: $('moto').value.trim(),
+            placa: $('placa').value.trim().toUpperCase(),
+            servicio: $('servicio').value,
+            mecanico: $('mecanico').value,
+            fecha: $('fecha').value,
+            hora: $('hora').value,
+            estado: $('estado').value,
+            notas: $('notas').value.trim()
+        };
+
+        const faltan = ['cliente', 'moto', 'placa', 'servicio', 'mecanico', 'fecha', 'hora'].filter((k) => !datos[k]);
+        if (faltan.length) {
+            $('errorForm').textContent = 'Completa los campos obligatorios: cliente, motocicleta, placa, servicio, mecánico, fecha y hora.';
+            return;
+        }
+        const choque = citas.find((c) =>
+            c.id !== Number($('citaId').value) && c.mecanico === datos.mecanico &&
+            c.fecha === datos.fecha && c.hora === datos.hora && c.estado !== 'Cancelada');
+        if (choque) {
+            $('errorForm').textContent = datos.mecanico + ' ya tiene una cita ese día a las ' + datos.hora + '.';
+            return;
+        }
+
+        const id = Number($('citaId').value);
+        if (id) {
+            Object.assign(buscar(id), datos);
+            mostrarAviso('Cita actualizada.');
+        } else {
+            citas.push(Object.assign({ id: siguienteId++ }, datos));
+            mostrarAviso('Cita creada.');
+        }
+        modalCita.hide();
+        renderTodo();
+    });
+
+    ['buscar', 'filtroEstado', 'filtroMecanico', 'filtroFecha'].forEach((id) => {
+        $(id).addEventListener('input', renderTabla);
+    });
+
+    $('btnLimpiar').addEventListener('click', () => {
+        ['buscar', 'filtroEstado', 'filtroMecanico', 'filtroFecha'].forEach((id) => { $(id).value = ''; });
+        renderTabla();
+    });
+
+    // ---------- Desplegable "Agendar cita" ----------
+    function prepararDesplegable() {
+        $('dcServicio').innerHTML = $('servicio').innerHTML;
+        $('dcMecanico').innerHTML = $('mecanico').innerHTML;
+        $('dcHora').innerHTML = $('hora').innerHTML;
+        $('dcFecha').min = fechaISO(0);
+        $('dcFecha').value = fechaISO(0);
+    }
+
+    $('formAgendar').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const datos = {
+            cliente: $('dcCliente').value.trim(),
+            telefono: $('dcTelefono').value.trim(),
+            moto: $('dcMoto').value.trim(),
+            placa: $('dcPlaca').value.trim().toUpperCase(),
+            servicio: $('dcServicio').value,
+            mecanico: $('dcMecanico').value,
+            fecha: $('dcFecha').value,
+            hora: $('dcHora').value,
+            estado: 'Pendiente',
+            notas: ''
+        };
+        const error = $('dcError');
+        if (['cliente', 'moto', 'placa', 'servicio', 'mecanico', 'fecha', 'hora'].some((k) => !datos[k])) {
+            error.textContent = 'Completa cliente, motocicleta, placa, servicio, mecánico, fecha y hora.';
+            return;
+        }
+        const choque = citas.find((c) =>
+            c.mecanico === datos.mecanico && c.fecha === datos.fecha &&
+            c.hora === datos.hora && c.estado !== 'Cancelada');
+        if (choque) {
+            error.textContent = datos.mecanico + ' ya tiene una cita ese día a las ' + datos.hora + '.';
+            return;
+        }
+        citas.push(Object.assign({ id: siguienteId++ }, datos));
+        error.textContent = '';
+        $('formAgendar').reset();
+        prepararDesplegable();
+        bootstrap.Dropdown.getOrCreateInstance($('btnAgendar')).hide();
+        mostrarAviso('Cita agendada para ' + datos.cliente + ' el ' + formatoFecha(datos.fecha) + ' a las ' + datos.hora + '.');
+        renderTodo();
+    });
+
+    // ---------- Inicio ----------
+    llenarMecanicos();
+    prepararDesplegable();
+    renderTodo();
+})();
+
 </script>
 </body>
 </html>

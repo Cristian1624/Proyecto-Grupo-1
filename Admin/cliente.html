@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garage Evil | Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/css/styles.css">
+</head>
+<body>
+
+<!-- ========== Menú lateral (fijo en escritorio, offcanvas en móvil) ========== -->
+<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+    <div class="offcanvas-header d-lg-none">
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-3">
+        <div class="d-flex align-items-center gap-2 px-2 mb-4">
+            <span class="avatar">G</span>
+            <span class="fs-5 fw-bold">Garage <span class="text-garage">Evil</span></span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 px-2 py-3 border-top border-bottom mb-3" style="border-color:var(--garage-borde) !important;">
+            <span class="avatar">LG</span>
+            <div class="lh-sm">
+                <div class="fw-semibold">Laura Gómez</div>
+                <small class="text-secondary">Administrador</small>
+            </div>
+        </div>
+
+        <nav class="nav flex-column flex-grow-1">
+            <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Panel general</a>
+            <a href="clientes.html" class="nav-link active" aria-current="page"><i class="bi bi-people me-2"></i>Clientes</a>
+            <a href="motocicletas.html" class="nav-link"><i class="bi bi-bicycle me-2"></i>Motocicletas</a>
+            <a href="citas.html" class="nav-link"><i class="bi bi-calendar-check me-2"></i>Citas</a>
+            <a href="servicios.html" class="nav-link"><i class="bi bi-tools me-2"></i>Servicios</a>
+            <a href="categorias.html" class="nav-link"><i class="bi bi-tags me-2"></i>Categorías</a>
+            <a href="sub_cateogorias.html" class="nav-link"><i class="bi bi-diagram-3 me-2"></i>Subcategorías</a>
+            <a href="repuestos.html" class="nav-link"><i class="bi bi-gear-wide-connected me-2"></i>Repuestos</a>
+            <a href="reportes.html" class="nav-link"><i class="bi bi-graph-up me-2"></i>Reportes</a>
+        </nav>
+
+        <a href="login.html" class="btn btn-outline-light btn-sm mt-3"><i class="bi bi-box-arrow-left me-1"></i> Cerrar sesión</a>
+    </div>
+</aside>
+
+<!-- ========== Contenido ========== -->
+<main class="contenido">
+    <header class="d-lg-none d-flex align-items-center gap-3 p-3 border-bottom" style="border-color:var(--garage-borde) !important;">
+        <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="fw-bold">Garage <span class="text-garage">Evil</span></span>
+    </header>
+
+    <div class="container-fluid p-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <span class="text-garage small fw-semibold">Panel administrativo</span>
+                <h1 class="h2 mb-0">Gestión de clientes</h1>
+            </div>
+
+            <!-- Desplegable para agregar cliente -->
+            <div class="dropdown">
+                <button class="btn btn-garage dropdown-toggle" type="button" id="btnAgregar" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                    <i class="bi bi-person-plus me-1"></i> Agregar cliente
+                </button>
+                <form class="dropdown-menu dropdown-menu-end p-3" id="formAgregar" style="width:min(380px,calc(100vw - 32px));" aria-labelledby="btnAgregar" novalidate>
+                    <h2 class="h6 mb-3">Nuevo cliente</h2>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="dcNombre">Nombre completo</label>
+                        <input type="text" class="form-control form-control-sm" id="dcNombre" autocomplete="off" placeholder="Nombre y apellido">
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small mb-1" for="dcDocumento">Documento</label>
+                            <input type="text" class="form-control form-control-sm" id="dcDocumento" inputmode="numeric" maxlength="12" placeholder="1012345678">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small mb-1" for="dcTelefono">Teléfono</label>
+                            <input type="tel" class="form-control form-control-sm" id="dcTelefono" inputmode="numeric" maxlength="10" placeholder="3001234567">
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="dcCorreo">Correo (opcional)</label>
+                        <input type="email" class="form-control form-control-sm" id="dcCorreo" placeholder="cliente@correo.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small mb-1" for="dcDireccion">Dirección (opcional)</label>
+                        <input type="text" class="form-control form-control-sm" id="dcDireccion" placeholder="Calle 10 # 5-20">
+                    </div>
+                    <p class="small text-danger mb-2" id="dcError" role="alert"></p>
+                    <button type="submit" class="btn btn-garage btn-sm w-100">Guardar cliente</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="aviso" class="mb-3"></div>
+
+        <!-- Indicadores -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-people"></i></div>
+                    <div>
+                        <div class="text-secondary small">Clientes</div>
+                        <div class="fs-3 fw-bold text-garage" id="kpiTotal">0</div>
+                        <div class="text-secondary small">Registrados</div>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-person-check"></i></div>
+                    <div>
+                        <div class="text-secondary small">Activos</div>
+                        <div class="fs-3 fw-bold" id="kpiActivos">0</div>
+                        <div class="text-secondary small">Con servicio vigente</div>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-person-plus"></i></div>
+                    <div>
+                        <div class="text-secondary small">Nuevos</div>
+                        <div class="fs-3 fw-bold" id="kpiNuevos">0</div>
+                        <div class="text-secondary small">Este mes</div>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card tarjeta-kpi h-100"><div class="card-body d-flex align-items-center gap-3">
+                    <div class="icono-kpi"><i class="bi bi-bicycle"></i></div>
+                    <div>
+                        <div class="text-secondary small">Motocicletas</div>
+                        <div class="fs-3 fw-bold" id="kpiMotos">0</div>
+                        <div class="text-secondary small">De nuestros clientes</div>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+            <input type="search" class="form-control w-auto flex-grow-1" style="min-width:220px;max-width:360px;" id="buscar" placeholder="Buscar nombre, documento, teléfono o correo...">
+            <select class="form-select w-auto" id="filtroEstado" aria-label="Estado">
+                <option value="">Todos los estados</option>
+                <option>Activo</option><option>Inactivo</option>
+            </select>
+            <button type="button" class="btn btn-outline-light btn-sm ms-auto" id="btnLimpiar"><i class="bi bi-x-circle me-1"></i> Limpiar</button>
+        </div>
+
+        <!-- Tabla -->
+        <div class="table-responsive card">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Documento</th>
+                        <th>Teléfono</th>
+                        <th>Motos</th>
+                        <th>Registro</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes"></tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <p class="text-secondary small mb-0" id="contador"></p>
+            <p class="text-secondary small mb-0" id="vacio" style="display:none;">No hay clientes que coincidan con los filtros.</p>
+        </div>
+
+    </div>
+</main>
+
+<!-- ========== Modal: editar cliente ========== -->
+<div class="modal fade" id="modalCliente" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="tituloModal">Editar cliente</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <form id="formCliente" novalidate>
+                <div class="modal-body">
+                    <input type="hidden" id="clienteId">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="nombre">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="documento">Documento</label>
+                            <input type="text" class="form-control" id="documento" inputmode="numeric" maxlength="12" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="telefono">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" inputmode="numeric" maxlength="10" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="correo">Correo</label>
+                            <input type="email" class="form-control" id="correo" placeholder="Opcional">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label" for="direccion">Dirección</label>
+                            <input type="text" class="form-control" id="direccion" placeholder="Opcional">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="estado">Estado</label>
+                            <select class="form-select" id="estado">
+                                <option>Activo</option><option>Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="small text-danger mt-3 mb-0" id="errorForm" role="alert"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-garage">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ========== Modal: confirmar eliminación ========== -->
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloEliminar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title fs-5" id="tituloEliminar">Eliminar cliente</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0" id="textoEliminar"></p>
+                <p class="text-secondary small mt-2 mb-0">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Volver</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnConfirmarEliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== Panel lateral de detalle ========== -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="drawer" aria-labelledby="dNombre" style="--bs-offcanvas-bg:var(--garage-superficie);">
+    <div class="offcanvas-header align-items-start">
+        <div>
+            <span class="text-garage small fw-semibold">Detalle del cliente</span>
+            <h3 id="dNombre" class="h5 mb-0"></h3>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <div class="mb-3" id="dEstado"></div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Documento</span><strong id="dDocumento"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Teléfono</span><strong id="dTelefono"></strong></li>
+            <li class="list-group-item d-flex justify-content-between gap-3"><span class="text-secondary">Correo</span><strong id="dCorreo" class="text-break text-end"></strong></li>
+            <li class="list-group-item d-flex justify-content-between gap-3"><span class="text-secondary">Dirección</span><strong id="dDireccion" class="text-end"></strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-secondary">Registro</span><strong id="dRegistro"></strong></li>
+            <li class="list-group-item">
+                <div class="text-secondary mb-2">Motocicletas</div>
+                <div id="dMotos"></div>
+            </li>
+        </ul>
+        <div class="d-grid gap-2 mt-auto pt-4">
+            <button type="button" class="btn btn-garage" id="btnEditar"><i class="bi bi-pencil me-1"></i> Editar cliente</button>
+            <button type="button" class="btn btn-outline-danger" id="btnEliminarDrawer"><i class="bi bi-trash me-1"></i> Eliminar cliente</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =============================================
+   Garage Evil - Script de clientes (datos de ejemplo)
+   ============================================= */
+(function () {
+    'use strict';
+
+    function fechaISO(dias) {
+        const d = new Date();
+        d.setDate(d.getDate() + dias);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    let clientes = [
+        { id: 1,  nombre: 'Carlos Morales',  documento: '1012345678', telefono: '3001234567', correo: 'carlos.morales@correo.com',  direccion: 'Cra 15 # 80-12',   fecha: fechaISO(-200), estado: 'Activo',   motos: ['Honda CB500F · ABC-123'] },
+        { id: 2,  nombre: 'Andrea Rojas',    documento: '52987654',   telefono: '3109876543', correo: 'andrea.rojas@correo.com',    direccion: 'Calle 53 # 21-40', fecha: fechaISO(-150), estado: 'Activo',   motos: ['Yamaha MT-07 · DEF-456', 'Yamaha FZ 2.0 · XYZ-111'] },
+        { id: 3,  nombre: 'Julián Pérez',    documento: '80123456',   telefono: '3205551122', correo: '',                           direccion: 'Cll 100 # 9-33',   fecha: fechaISO(-120), estado: 'Activo',   motos: ['Suzuki GN125 · GHI-789'] },
+        { id: 4,  nombre: 'Sofía Herrera',   documento: '1098765432', telefono: '3157778899', correo: 'sofia.herrera@correo.com',   direccion: 'Av 68 # 45-10',    fecha: fechaISO(-90),  estado: 'Activo',   motos: ['Kawasaki Z400 · JKL-012'] },
+        { id: 5,  nombre: 'Diego Ramírez',   documento: '1023456789', telefono: '3012223344', correo: 'diego.ramirez@correo.com',   direccion: '',                 fecha: fechaISO(-60),  estado: 'Activo',   motos: ['Bajaj Pulsar 200 · MNO-345'] },
+        { id: 6,  nombre: 'Valentina Ruiz',  documento: '1034567890', telefono: '3226667788', correo: 'vale.ruiz@correo.com',       direccion: 'Cra 7 # 32-18',    fecha: fechaISO(-30),  estado: 'Activo',   motos: ['KTM Duke 390 · PQR-678'] },
+        { id: 7,  nombre: 'Camilo Torres',   documento: '79456123',   telefono: '3183334455', correo: '',                           direccion: 'Cll 80 # 70-05',   fecha: fechaISO(-300), estado: 'Inactivo', motos: ['AKT NKD 125 · STU-901'] },
+        { id: 8,  nombre: 'Laura Mejía',     documento: '1045678901', telefono: '3119990011', correo: 'laura.mejia@correo.com',     direccion: 'Cra 50 # 12-60',   fecha: fechaISO(-5),   estado: 'Activo',   motos: ['Honda XR150L · VWX-234'] },
+        { id: 9,  nombre: 'Esteban Gil',     documento: '1056789012', telefono: '3024445566', correo: 'esteban.gil@correo.com',     direccion: '',                 fecha: fechaISO(-2),   estado: 'Activo',   motos: [] },
+        { id: 10, nombre: 'Mariana Soto',    documento: '1067890123', telefono: '3148889900', correo: 'mariana.soto@correo.com',    direccion: 'Cll 45 # 13-22',   fecha: fechaISO(-250), estado: 'Inactivo', motos: ['Suzuki Gixxer · BCD-890'] }
+    ];
+    let siguienteId = clientes.length + 1;
+    let seleccionado = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(t) {
+        const d = document.createElement('div');
+        d.textContent = t == null ? '' : String(t);
+        return d.innerHTML;
+    }
+    function formatoFecha(iso) {
+        const [a, m, d] = iso.split('-');
+        return d + '/' + m + '/' + a;
+    }
+    function iniciales(nombre) {
+        return nombre.split(' ').filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+    }
+    function insignia(estado) {
+        return '<span class="badge ' + (estado === 'Activo' ? 'text-bg-success' : 'text-bg-secondary') + '">' + esc(estado) + '</span>';
+    }
+    function mostrarAviso(texto, tipo) {
+        $('aviso').innerHTML =
+            '<div class="alert alert-' + (tipo || 'success') + ' alert-dismissible fade show" role="alert">' + esc(texto) +
+            '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button></div>';
+    }
+    function correoValido(c) {
+        return !c || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+    }
+    function documentoRepetido(doc, idActual) {
+        return clientes.some((c) => c.documento === doc && c.id !== idActual);
+    }
+
+    // ---------- Indicadores y tabla ----------
+    function renderResumen() {
+        const mes = fechaISO(0).slice(0, 7);
+        $('kpiTotal').textContent = clientes.length;
+        $('kpiActivos').textContent = clientes.filter((c) => c.estado === 'Activo').length;
+        $('kpiNuevos').textContent = clientes.filter((c) => c.fecha.slice(0, 7) === mes).length;
+        $('kpiMotos').textContent = clientes.reduce((n, c) => n + c.motos.length, 0);
+    }
+
+    function filtrados() {
+        const q = $('buscar').value.trim().toLowerCase();
+        const estado = $('filtroEstado').value;
+        return clientes
+            .filter((c) =>
+                (!q || (c.nombre + ' ' + c.documento + ' ' + c.telefono + ' ' + c.correo).toLowerCase().includes(q)) &&
+                (!estado || c.estado === estado))
+            .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    }
+
+    function renderTabla() {
+        const lista = filtrados();
+        $('tablaClientes').innerHTML = lista.map((c) =>
+            '<tr>' +
+                '<td><div class="d-flex align-items-center gap-2"><span class="avatar">' + esc(iniciales(c.nombre)) + '</span>' +
+                    '<div class="lh-sm">' + esc(c.nombre) + '<div class="text-secondary small">' + esc(c.correo || 'Sin correo') + '</div></div></div></td>' +
+                '<td>' + esc(c.documento) + '</td>' +
+                '<td>' + esc(c.telefono) + '</td>' +
+                '<td>' + c.motos.length + '</td>' +
+                '<td>' + formatoFecha(c.fecha) + '</td>' +
+                '<td>' + insignia(c.estado) + '</td>' +
+                '<td class="text-end text-nowrap">' +
+                    '<button type="button" class="btn btn-outline-light btn-sm me-1" data-accion="ver" data-id="' + c.id + '" aria-label="Ver detalle"><i class="bi bi-eye"></i></button>' +
+                    '<button type="button" class="btn btn-outline-light btn-sm me-1" data-accion="editar" data-id="' + c.id + '" aria-label="Editar"><i class="bi bi-pencil"></i></button>' +
+                    '<button type="button" class="btn btn-outline-danger btn-sm" data-accion="eliminar" data-id="' + c.id + '" aria-label="Eliminar"><i class="bi bi-trash"></i></button>' +
+                '</td>' +
+            '</tr>').join('');
+        $('contador').textContent = 'Mostrando ' + lista.length + ' de ' + clientes.length + ' clientes';
+        $('vacio').style.display = lista.length ? 'none' : 'block';
+    }
+
+    function renderTodo() { renderResumen(); renderTabla(); }
+
+    // ---------- Modales y panel ----------
+    const modalCliente = new bootstrap.Modal($('modalCliente'));
+    const modalEliminar = new bootstrap.Modal($('modalEliminar'));
+    const drawer = new bootstrap.Offcanvas($('drawer'));
+    const buscarPorId = (id) => clientes.find((c) => c.id === Number(id));
+
+    function abrirEdicion(c) {
+        $('errorForm').textContent = '';
+        $('clienteId').value = c.id;
+        ['nombre', 'documento', 'telefono', 'correo', 'direccion', 'estado'].forEach((k) => { $(k).value = c[k]; });
+        modalCliente.show();
+    }
+
+    function abrirDetalle(c) {
+        seleccionado = c;
+        $('dNombre').textContent = c.nombre;
+        $('dEstado').innerHTML = insignia(c.estado);
+        $('dDocumento').textContent = c.documento;
+        $('dTelefono').textContent = c.telefono;
+        $('dCorreo').textContent = c.correo || '—';
+        $('dDireccion').textContent = c.direccion || '—';
+        $('dRegistro').textContent = formatoFecha(c.fecha);
+        $('dMotos').innerHTML = c.motos.length
+            ? '<ul class="list-unstyled mb-0">' + c.motos.map((m) => '<li class="mb-1"><i class="bi bi-bicycle text-garage me-2"></i>' + esc(m) + '</li>').join('') + '</ul>'
+            : '<span class="text-secondary">Sin motocicletas registradas.</span>';
+        drawer.show();
+    }
+
+    function pedirEliminar(c) {
+        seleccionado = c;
+        $('textoEliminar').textContent = '¿Eliminar a ' + c.nombre + ' (' + c.documento + ')?';
+        modalEliminar.show();
+    }
+
+    // ---------- Eventos ----------
+    $('tablaClientes').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-accion]');
+        if (!b) return;
+        const c = buscarPorId(b.dataset.id);
+        if (!c) return;
+        if (b.dataset.accion === 'ver') abrirDetalle(c);
+        if (b.dataset.accion === 'editar') abrirEdicion(c);
+        if (b.dataset.accion === 'eliminar') pedirEliminar(c);
+    });
+
+    $('btnEditar').addEventListener('click', () => { if (seleccionado) { drawer.hide(); abrirEdicion(seleccionado); } });
+    $('btnEliminarDrawer').addEventListener('click', () => { if (seleccionado) { drawer.hide(); pedirEliminar(seleccionado); } });
+
+    $('btnConfirmarEliminar').addEventListener('click', () => {
+        if (!seleccionado) return;
+        clientes = clientes.filter((c) => c.id !== seleccionado.id);
+        modalEliminar.hide();
+        mostrarAviso('Cliente eliminado.', 'warning');
+        seleccionado = null;
+        renderTodo();
+    });
+
+    // Desplegable: agregar cliente
+    $('formAgregar').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const datos = {
+            nombre: $('dcNombre').value.trim(),
+            documento: $('dcDocumento').value.trim(),
+            telefono: $('dcTelefono').value.trim(),
+            correo: $('dcCorreo').value.trim(),
+            direccion: $('dcDireccion').value.trim()
+        };
+        const error = $('dcError');
+        if (!datos.nombre || !datos.documento || !datos.telefono) {
+            error.textContent = 'Completa nombre, documento y teléfono.';
+            return;
+        }
+        if (!correoValido(datos.correo)) { error.textContent = 'El correo no es válido.'; return; }
+        if (documentoRepetido(datos.documento, 0)) { error.textContent = 'Ya existe un cliente con ese documento.'; return; }
+
+        clientes.push(Object.assign({ id: siguienteId++, fecha: fechaISO(0), estado: 'Activo', motos: [] }, datos));
+        error.textContent = '';
+        $('formAgregar').reset();
+        bootstrap.Dropdown.getOrCreateInstance($('btnAgregar')).hide();
+        mostrarAviso('Cliente ' + datos.nombre + ' agregado.');
+        renderTodo();
+    });
+
+
+    $('formCliente').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = Number($('clienteId').value);
+        const datos = {
+            nombre: $('nombre').value.trim(),
+            documento: $('documento').value.trim(),
+            telefono: $('telefono').value.trim(),
+            correo: $('correo').value.trim(),
+            direccion: $('direccion').value.trim(),
+            estado: $('estado').value
+        };
+        const error = $('errorForm');
+        if (!datos.nombre || !datos.documento || !datos.telefono) { error.textContent = 'Completa nombre, documento y teléfono.'; return; }
+        if (!correoValido(datos.correo)) { error.textContent = 'El correo no es válido.'; return; }
+        if (documentoRepetido(datos.documento, id)) { error.textContent = 'Ya existe otro cliente con ese documento.'; return; }
+
+        Object.assign(buscarPorId(id), datos);
+        modalCliente.hide();
+        mostrarAviso('Cliente actualizado.');
+        renderTodo();
+    });
+
+    ['buscar', 'filtroEstado'].forEach((id) => $(id).addEventListener('input', renderTabla));
+    $('btnLimpiar').addEventListener('click', () => {
+        $('buscar').value = '';
+        $('filtroEstado').value = '';
+        renderTabla();
+    });
+
+    renderTodo();
+})();
+</script>
+</body>
+</html>
