@@ -63,165 +63,163 @@
             <div class="admin-content">
                 <!-- Encabezado con migas de pan y botón + CATEGORÍA -->
                 <div class="table-toolbar">
+                   <!-- Encabezado y contadores superiores -->
+<div class="table-toolbar">
+    <div>
+        <span class="eyebrow">ESTRUCTURA DEL CATÁLOGO</span>
+        <h1>CATEGORÍAS, SUBCATEGORÍAS Y PRODUCTOS</h1>
+        <p class="text-muted">Selecciona cada nivel para explorar su relación y contenido.</p>
+    </div>
+
+    <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        <div style="display: flex; gap: 1.25rem;">
+            <div style="text-align: right;">
+                <div class="text-purple" style="font-size: 1.35rem; font-weight: 700;">4</div>
+                <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase;">Categorías</div>
+            </div>
+            <div style="text-align: right;">
+                <div class="text-purple" style="font-size: 1.35rem; font-weight: 700;">7</div>
+                <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase;">Subcategorías</div>
+            </div>
+            <div style="text-align: right;">
+                <div class="text-purple" style="font-size: 1.35rem; font-weight: 700;">12</div>
+                <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase;">Productos</div>
+            </div>
+        </div>
+
+        <!-- BOTÓN SUPERIOR AGREGAR CATEGORÍA (Solo HTML) -->
+        <details id="agregar-categoria" style="position: relative;">
+            <summary class="btn btn-primary" style="cursor: pointer; list-style: none;">
+                + AGREGAR CATEGORÍA
+            </summary>
+
+            <form action="#" class="card" style="position: absolute; right: 0; top: 115%; width: 290px; z-index: 20; padding: 1rem; border-color: var(--accent-purple); display: flex; flex-direction: column; gap: 0.65rem;">
+                <span class="eyebrow" style="font-size: 0.65rem;">NUEVO REGISTRO</span>
+                <strong style="font-size: 0.95rem;">AGREGAR CATEGORÍA</strong>
+                <input type="text" placeholder="Nombre (Ej: Eléctrico)" required style="padding: 0.55rem; background: #121212; border: 1px solid #292929; color: #fff;">
+                <input type="text" placeholder="Descripción de la categoría" style="padding: 0.55rem; background: #121212; border: 1px solid #292929; color: #fff;">
+                <button type="submit" class="btn btn-primary btn-sm">GUARDAR CATEGORÍA</button>
+            </form>
+        </details>
+    </div>
+</div>
+
+<!-- 3 COLUMNAS: NIVEL 01, NIVEL 02 Y NIVEL 03 -->
+<div style="display: grid; grid-template-columns: 0.8fr 1fr 1.35fr; gap: 1rem; align-items: start;">
+
+    <!-- NIVEL 01: CATEGORÍAS -->
+    <section class="card" style="padding: 0; min-height: 500px;">
+        <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span class="eyebrow" style="font-size: 0.65rem;">NIVEL 01</span>
+                <div style="font-weight: 700; font-size: 0.9rem;">CATEGORÍAS</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('catDrawer').classList.add('open')">+</button>
+        </div>
+
+        <div style="padding: 0.65rem; display: flex; flex-direction: column; gap: 0.35rem;">
+            <a href="#" class="sidebar-link active" style="flex-direction: column; align-items: stretch; gap: 0.2rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>Motor</strong>
+                    <span class="text-muted" style="font-size: 0.75rem;">2</span>
+                </div>
+                <span class="text-muted" style="font-size: 0.72rem;">CAT-01</span>
+            </a>
+            <a href="#" class="sidebar-link" style="flex-direction: column; align-items: stretch; gap: 0.2rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    
+                    <strong>Lubricación</strong>
+                    <span class="text-muted" style="font-size: 0.75rem;">2</span>
+                </div>
+                <span class="text-muted" style="font-size: 0.72rem;">CAT-02</span>
+            </a>
+
+            <a href="#" class="sidebar-link" style="flex-direction: column; align-items: stretch; gap: 0.2rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>Frenos</strong>
+                    <span class="text-muted" style="font-size: 0.75rem;">2</span>
+                </div>
+                <span class="text-muted" style="font-size: 0.72rem;">CAT-03</span>
+            </a>
+
+            <a href="#" class="sidebar-link" style="flex-direction: column; align-items: stretch; gap: 0.2rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>Transmisión</strong>
+                    <span class="text-muted" style="font-size: 0.75rem;">1</span>
+                </div>
+                <span class="text-muted" style="font-size: 0.72rem;">CAT-04</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- NIVEL 02: SUBCATEGORÍAS -->
+    <section class="card" style="padding: 0; min-height: 500px;">
+        <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span class="eyebrow" style="font-size: 0.65rem;">NIVEL 02</span>
+                <div style="font-weight: 700; font-size: 0.9rem;">SUBCATEGORÍAS DE MOTOR</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('subDrawer').classList.add('open')">+</button>
+        </div>
+
+        <div style="padding: 0.75rem; display: flex; flex-direction: column; gap: 0.65rem;">
+            <div class="card" style="padding: 0.9rem; border-color: var(--accent-purple);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                    <strong>Pistones y cilindros</strong>
+                    <span class="badge badge-purple">2 productos</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.78rem; margin: 0;">Componentes del conjunto térmico del motor.</p>
+            </div>
+
+            <div class="card" style="padding: 0.9rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                    <strong>Empaques</strong>
+                    <span class="badge">2 productos</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.78rem; margin: 0;">Juntas y sellos para reparación de motor.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NIVEL 03: PRODUCTOS -->
+    <section class="card" style="padding: 0; min-height: 500px;">
+        <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span class="eyebrow" style="font-size: 0.65rem;">NIVEL 03</span>
+                <div style="font-weight: 700; font-size: 0.9rem;">PRODUCTOS DE PISTONES Y CILINDROS</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('prodDrawer').classList.add('open')">+</button>
+        </div>
+
+        <div style="padding: 0.75rem;">
+            <div style="padding: 0.9rem; border-bottom: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div>
-                        <span class="eyebrow">PANEL GENERAL / CATÁLOGO DE TALLER</span>
-                        <h1>GESTIÓN DE CATEGORÍAS</h1>
-                        <p class="text-muted">Organiza el catálogo de servicios y repuestos del taller.</p>
+                        <strong>Kit pistón CB500F</strong>
+                        <div class="text-muted" style="font-size: 0.75rem; margin-top: 0.2rem;">KPC-500 · P-1001</div>
                     </div>
-                    <button type="button" class="btn btn-primary" onclick="document.getElementById('catDrawer').classList.add('open')">+ NUEVA CATEGORÍA</button>
+                    <strong class="text-purple">$468.000</strong>
                 </div>
-
-                <!-- Buscador (misma estructura de clase) -->
-                <div class="table-toolbar">
-                    <div class="search-box">
-                        <input type="search" class="form-control" placeholder="Buscar categoría por nombre o código...">
-                    </div>
-                </div>
-
-                <!-- Rejilla de tarjetas de Categorías (como en clase) -->
-                <div class="grid-cards">
-                    <!-- Categoría 1 -->
-                 <!-- Categoría 1 (Corregida) -->
-                <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-             <div>
-                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                   <span class="badge badge-purple">CAT-01</span>
-                   <span class="badge badge-success">Activa</span>
-             </div>
-                     <h2 class="card-title">Motor</h2>
-                     <p class="card-text" style="margin-bottom:1rem;">Reparación, sincronización y componentes internos del motor.</p>
-                     <a href="sub_cateogorias.html" class="text-purple" style="font-size:0.85rem; font-weight:600; display:inline-block;">4 subcategorías →</a>
-             </div>
-
-              <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-color);">
-               <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('catDrawer').classList.add('open')">Editar</button>
-               <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('deleteDrawer').classList.add('open')">Eliminar</button>
-            </div>
-            </div>
-                    </div>
-
-                    <!-- Categoría 2 -->
-                    <div class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                            <span class="badge badge-purple">CAT-02</span>
-                            <span class="badge badge-success">Activa</span>
-                        </div>
-                        <h2 class="card-title">Lubricación</h2>
-                        <p class="card-text">Aceites sintéticos, semisintéticos, filtros y aditivos.</p>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
-                            <a href="sub_cateogorias.html" class="text-purple" style="font-size:0.85rem; font-weight:600;">3 subcategorías →</a>
-                            <div style="display:flex; gap:0.5rem;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('catDrawer').classList.add('open')">Editar</button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('deleteDrawer').classList.add('open')">Eliminar</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría 3 -->
-                    <div class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                            <span class="badge badge-purple">CAT-03</span>
-                            <span class="badge badge-success">Activa</span>
-                        </div>
-                        <h2 class="card-title">Frenos</h2>
-                        <p class="card-text">Pastillas, bandas, discos, bombas y líquidos de freno.</p>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
-                            <a href="sub_cateogorias.html" class="text-purple" style="font-size:0.85rem; font-weight:600;">3 subcategorías →</a>
-                            <div style="display:flex; gap:0.5rem;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('catDrawer').classList.add('open')">Editar</button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('deleteDrawer').classList.add('open')">Eliminar</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría 4 -->
-                    <div class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                            <span class="badge badge-purple">CAT-04</span>
-                            <span class="badge badge-success">Activa</span>
-                        </div>
-                        <h2 class="card-title">Transmisión</h2>
-                        <p class="card-text">Kits de arrastre, cadenas, piñones y sistemas de embrague.</p>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
-                            <a href="sub_cateogorias.html" class="text-purple" style="font-size:0.85rem; font-weight:600;">2 subcategorías →</a>
-                            <div style="display:flex; gap:0.5rem;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('catDrawer').classList.add('open')">Editar</button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('deleteDrawer').classList.add('open')">Eliminar</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría 5 -->
-                    <div class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                            <span class="badge badge-purple">CAT-05</span>
-                            <span class="badge badge-danger">Inactiva</span>
-                        </div>
-                        <h2 class="card-title">Eléctrico</h2>
-                        <p class="card-text">Baterías, bombillería LED, estatores y sensores.</p>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
-                            <a href="sub_cateogorias.html" class="text-purple" style="font-size:0.85rem; font-weight:600;">3 subcategorías →</a>
-                            <div style="display:flex; gap:0.5rem;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('catDrawer').classList.add('open')">Editar</button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('deleteDrawer').classList.add('open')">Eliminar</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta punteada para agregar categoría (misma idea de clase) -->
-                    <button type="button" class="card" style="border: 2px dashed var(--border-light); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 210px; cursor: pointer;" onclick="document.getElementById('catDrawer').classList.add('open')">
-                        <span class="text-purple" style="font-size: 2rem; line-height: 1; margin-bottom: 0.5rem;">+</span>
-                        <span class="font-display" style="font-size: 1rem; letter-spacing: 0.08em; color: var(--text-gray);">AGREGAR CATEGORÍA</span>
-                    </button>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem;">
+                    <span class="text-muted" style="font-size: 0.75rem;">Inventario</span>
+                    <span class="badge badge-success">4 unidades</span>
                 </div>
             </div>
-        </main>
-    </div>
 
-    <!-- DRAWER: CREAR / EDITAR CATEGORÍA -->
-    <div id="catDrawer" class="drawer-backdrop" onclick="if(event.target===this) this.classList.remove('open')">
-        <div class="drawer-panel">
-            <div>
-                <span class="eyebrow">CATÁLOGO DE TALLER</span>
-                <h2 style="font-size:1.8rem; margin-bottom:1.5rem;">Datos de la Categoría</h2>
-                <form>
-                    <div class="form-group">
-                        <label for="catCodigo" class="form-label">Código</label>
-                        <input id="catCodigo" type="text" class="form-control" placeholder="Ej: CAT-06" maxlength="10" required>
+            <div style="padding: 0.9rem; border-bottom: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <strong>Juego de anillos 67 mm</strong>
+                        <div class="text-muted" style="font-size: 0.75rem; margin-top: 0.2rem;">AN-067 · P-1002</div>
                     </div>
-                    <div class="form-group">
-                        <label for="catNombre" class="form-label">Nombre de la Categoría</label>
-                        <input id="catNombre" type="text" class="form-control" placeholder="Ej: Suspensión" maxlength="50" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="catDescripcion" class="form-label">Descripción</label>
-                        <textarea id="catDescripcion" class="form-control" rows="3" placeholder="¿Qué servicios o repuestos incluye?" required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="catEstado" class="form-label">Estado</label>
-                        <select id="catEstado" class="form-control">
-                            <option value="Activa" selected>Activa</option>
-                            <option value="Inactiva">Inactiva</option>
-                        </select>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-block" onclick="document.getElementById('catDrawer').classList.remove('open')">Guardar Categoría</button>
-                </form>
+                    <strong class="text-purple">$126.000</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem;">
+                    <span class="text-muted" style="font-size: 0.75rem;">Inventario</span>
+                    <span class="badge badge-success">8 unidades</span>
+                </div>
             </div>
-            <button type="button" class="btn btn-outline btn-block" onclick="document.getElementById('catDrawer').classList.remove('open')">Cancelar</button>
         </div>
-    </div>
+    </section>
 
-    <!-- DRAWER: CONFIRMAR ELIMINACIÓN (misma idea del modalEliminar de clase) -->
-    <div id="deleteDrawer" class="drawer-backdrop" onclick="if(event.target===this) this.classList.remove('open')">
-        <div class="drawer-panel">
-            <div>
-                <span class="eyebrow" style="color: var(--status-danger-text);">ACCIÓN IRREVERSIBLE</span>
-                <h2 style="font-size:1.8rem; margin-bottom:1rem;">¿Eliminar esta categoría?</h2>
-                <p class="text-muted" style="margin-bottom:2rem;">También se eliminarán las subcategorías asociadas a esta categoría en el sistema.</p>
-                <button type="button" class="btn btn-primary btn-block" style="background-color: #dc2626; border-color: #dc2626;" onclick="document.getElementById('deleteDrawer').classList.remove('open')">Sí, eliminar</button>
-            </div>
-            <button type="button" class="btn btn-outline btn-block" onclick="document.getElementById('deleteDrawer').classList.remove('open')">Cancelar</button>
-        </div>
-    </div>
-</body>
-</html>
+</div>
