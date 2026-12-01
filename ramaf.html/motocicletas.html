@@ -1,143 +1,180 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel General Admin | Garage Evil</title>
+    <title>Motocicletas | Garage Evil</title>
+    <!-- Bootstrap 5.3 e Iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Hoja de estilos de Garage Evil -->
     <link rel="stylesheet" href="../CSS/styles.css">
 </head>
 <body>
 
-  <div class="admin-layout">
-    <!-- ==================== SIDEBAR ==================== -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html" class="brand-logo">
-          <span class="brand-badge">GE</span>
-          GARAGE <span>EVIL</span>
-        </a>
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+    <div class="offcanvas-header border-bottom">
+      <a href="index.html" class="text-decoration-none text-white fw-bold fs-5 d-flex align-items-center gap-2" id="sidebarLabel">
+        <span class="badge" style="background-color: var(--garage-morado);">GE</span>
+        <span>GARAGE <span class="text-garage">EVIL</span></span>
+      </a>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
+      <div>
+        <!-- Marca visible en escritorio -->
+        <div class="d-none d-lg-block pb-3 mb-3 border-bottom">
+          <a href="index.html" class="text-decoration-none text-white fw-bold fs-5 d-flex align-items-center gap-2">
+            <span class="badge" style="background-color: var(--garage-morado);">GE</span>
+            <span>GARAGE <span class="text-garage">EVIL</span></span>
+          </a>
+        </div>
+
+        <nav class="nav flex-column">
+          <span class="text-secondary text-uppercase fw-semibold px-2 mt-1 mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Principal</span>
+          <a href="dashboard.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">IN</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="citas.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">CI</span>
+            <span>Citas</span>
+          </a>
+
+          <span class="text-secondary text-uppercase fw-semibold px-2 mt-3 mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Gestión Taller</span>
+          <a href="clientes.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">CL</span>
+            <span>Clientes</span>
+          </a>
+          <a href="motos.html" class="nav-link active d-flex align-items-center gap-2">
+            <span class="badge bg-dark text-white">MT</span>
+            <span>Motocicletas</span>
+          </a>
+          <a href="servicios.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">SV</span>
+            <span>Servicios</span>
+          </a>
+
+          <span class="text-secondary text-uppercase fw-semibold px-2 mt-3 mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Inventario y Control</span>
+          <a href="repuestos.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">RP</span>
+            <span>Repuestos</span>
+          </a>
+          <a href="categorias.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">CT</span>
+            <span>Categorías</span>
+          </a>
+          <a href="reportes.html" class="nav-link d-flex align-items-center gap-2">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">RG</span>
+            <span>Reportes</span>
+          </a>
+        </nav>
       </div>
 
-      <nav class="sidebar-nav">
-        <span class="sidebar-section-label">Principal</span>
-        <a href="dashboard.html" class="sidebar-link">
-          <span class="nav-code">IN</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="citas.html" class="sidebar-link">
-          <span class="nav-code">CI</span>
-          <span>Citas</span>
-        </a>
-
-        <span class="sidebar-section-label">Gestión Taller</span>
-        <a href="clientes.html" class="sidebar-link">
-          <span class="nav-code">CL</span>
-          <span>Clientes</span>
-        </a>
-        <a href="motos.html" class="sidebar-link active">
-          <span class="nav-code">MT</span>
-          <span>Motocicletas</span>
-        </a>
-        <a href="servicios.html" class="sidebar-link">
-          <span class="nav-code">SV</span>
-          <span>Servicios</span>
-        </a>
-
-        <span class="sidebar-section-label">Inventario y Control</span>
-        <a href="repuestos.html" class="sidebar-link">
-          <span class="nav-code">RP</span>
-          <span>Repuestos</span>
-        </a>
-        <a href="categorias.html" class="sidebar-link">
-          <span class="nav-code">CT</span>
-          <span>Categorías</span>
-        </a>
-        <a href="reportes.html" class="sidebar-link">
-          <span class="nav-code">RG</span>
-          <span>Reportes</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <a href="login.html" class="btn btn-outline btn-sm btn-block">
+      <div class="pt-3 mt-3 border-top">
+        <a href="login.html" class="btn btn-outline-secondary btn-sm w-100">
           <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
         </a>
       </div>
-    </aside>
+    </div>
+  </aside>
 
-    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
-    <div class="admin-main">
-      <!-- Topbar -->
-      <header class="admin-topbar">
-        <div class="d-flex align-items-center gap-3">
-          <button type="button" class="btn btn-outline btn-sm d-lg-none" id="btnToggleSidebar" aria-label="Abrir menú">
-            <i class="bi bi-list"></i>
-          </button>
-          <span class="eyebrow mb-0">Taller Especializado · Bogotá, Colombia</span>
-        </div>
-
-        <div class="user-chip">
-          <div class="user-chip-info">
-            <div class="user-chip-name">Administrador</div>
-            <div class="user-chip-role">Jefe de Taller</div>
-          </div>
-          <div class="avatar-square">AD</div>
-        </div>
-      </header>
-
-      <!-- Cuerpo CRUD Motocicletas -->
-      <main class="admin-content">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-          <div>
-            <span class="eyebrow">Registro Vehicular</span>
-            <h1 class="section-title mb-0">Motocicletas</h1>
-          </div>
-          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto">
-            <i class="bi bi-plus-lg"></i> Registrar Motocicleta
-          </button>
-        </div>
-        <!-- KPIs -->
-        <section class="kpi-grid">
-          <button type="button" class="kpi-card btn-ver-drawer w-100 text-start">
-            <a href="clientes.html">
-  <span class="kpi-label d-block">Total registrados</span>
-  <span class="kpi-value d-block">148</span>
-  <span class="kpi-sub d-block">Accede a clientes</span>
-  </a>
-</button>
-         
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <div class="contenido min-vh-100 d-flex flex-column">
+    <!-- Topbar -->
+    <header class="border-bottom px-4 py-3 d-flex align-items-center justify-content-between" style="background-color: var(--garage-superficie);">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Abrir menú">
+          <i class="bi bi-list"></i>
         </button>
-          <button type="button" class="kpi-card btn-ver-drawer w-100 text-start">
-            <a href="citas.html">
-  <span class="kpi-label d-block">Listas para entrega</span>
-  <span class="kpi-value d-block">5</span>
-  <span class="kpi-sub d-block">Esperando retiro del cliente</span>
-  </a>
-</button>
-         </button>
-          <button type="button" class="kpi-card btn-ver-drawer w-100 text-start">
-            <a href="citas.html">
-  <span class="kpi-label d-block">Citas pendientes</span>
-  <span class="kpi-value d-block">10</span>
-  <span class="kpi-sub d-block">Accede a citas</span>
-  </a>
-</button>
+        <span class="text-garage text-uppercase fw-semibold small">Taller Especializado · Bogotá, Colombia</span>
+      </div>
 
-        </section>
+      <div class="d-flex align-items-center gap-2">
+        <div class="text-end lh-sm">
+          <div class="fw-semibold small text-white">Administrador</div>
+          <div class="text-secondary" style="font-size: 0.75rem;">Jefe de Taller</div>
+        </div>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
 
-        <!-- Barra de búsqueda y filtros -->
-        <div class="table-toolbar">
-          <div class="search-box">
+    <!-- Cuerpo CRUD Motocicletas -->
+    <main class="container-fluid p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="text-garage text-uppercase fw-semibold small d-block mb-1">Registro Vehicular</span>
+          <h1 class="h3 fw-bold mb-0">Motocicletas</h1>
+        </div>
+        <button type="button" class="btn btn-garage" id="btnNuevaMoto" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto">
+          <i class="bi bi-plus-lg"></i> Registrar Motocicleta
+        </button>
+      </div>
+
+      <!-- KPIs -->
+      <section class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <a href="clientes.html" class="card tarjeta-kpi h-100 text-decoration-none">
+            <div class="card-body d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <span class="text-secondary small text-uppercase fw-semibold d-block">Total registrados</span>
+                <span class="fs-3 fw-bold text-white d-block my-1">148</span>
+                <span class="text-garage small d-block">Accede a clientes</span>
+              </div>
+              <div class="icono-kpi">
+                <i class="bi bi-bicycle"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <a href="citas.html" class="card tarjeta-kpi h-100 text-decoration-none">
+            <div class="card-body d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <span class="text-secondary small text-uppercase fw-semibold d-block">Listas para entrega</span>
+                <span class="fs-3 fw-bold text-white d-block my-1">5</span>
+                  <span class="text-garage small d-block">Accede a citas</span>
+              </div>
+              <div class="icono-kpi">
+                <i class="bi bi-check2-circle"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <a href="citas.html" class="card tarjeta-kpi h-100 text-decoration-none">
+            <div class="card-body d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <span class="text-secondary small text-uppercase fw-semibold d-block">Citas pendientes</span>
+                <span class="fs-3 fw-bold text-white d-block my-1">10</span>
+                <span class="text-garage small d-block">Accede a citas</span>
+              </div>
+              <div class="icono-kpi">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Tabla de Motocicletas con barra de búsqueda y filtro -->
+      <div class="card">
+        <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+          <div style="min-width: 280px; flex: 1; max-width: 420px;">
             <input
               type="search"
               id="inputBuscarMoto"
-              class="form-control"
+              class="form-control form-control-sm"
               placeholder="Buscar por placa, marca, modelo o cliente..."
             >
           </div>
 
           <div class="d-flex flex-wrap gap-2">
-            <select id="filtroEstado" class="form-select" style="width: auto;">
+            <select id="filtroEstado" class="form-select form-select-sm" style="width: auto;">
               <option value="">Todos los estados</option>
               <option value="En Taller">En Taller</option>
               <option value="Lista">Lista para Entrega</option>
@@ -146,52 +183,55 @@
           </div>
         </div>
 
-        <!-- Tabla de Motocicletas -->
-        <div class="table-wrapper">
-          <table class="data-table" id="tablaMotos">
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle mb-0" id="tablaMotos">
             <thead>
-              <tr>
-                <th>Placa</th>
+              <tr class="text-secondary small text-uppercase">
+                <th class="ps-3">Placa</th>
                 <th>Motocicleta</th>
                 <th>Cilindraje</th>
                 <th>Año</th>
                 <th>Kilometraje</th>
                 <th>Propietario</th>
                 <th>Estado</th>
-                <th>Acciones</th>
+                <th class="pe-3">Acciones</th>
               </tr>
             </thead>
             <tbody>
               <tr
                 data-estado="En Taller"
                 data-placa="KWR-48G"
-                data-modelo="Yamaha MT-07"
-                data-cilindraje="689 cc"
+                data-marca="Yamaha"
+                data-modelo="MT-07"
+                data-modelo-completo="Yamaha MT-07"
+                data-cilindraje="689"
                 data-anio="2023"
-                data-km="14.200 km"
+                data-km="14200"
                 data-color="Negro Mate"
                 data-chasis="JYARM04E000019283"
                 data-propietario="Carlos Andrés Mendoza"
+                data-propietario-id="1"
                 data-telefono="310 458 9921"
                 data-servicio="Sincronización y cambio de kit de arrastre"
               >
-                <td><span class="badge badge-purple">KWR-48G</span></td>
+                <td class="ps-3">
+                  <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro); border: 1px solid var(--garage-morado);">KWR-48G</span>
+                </td>
                 <td>
                   <strong>Yamaha MT-07</strong>
-                  <div class="text-muted" style="font-size: 0.8rem;">Naked · Negro Mate</div>
+                  <div class="text-secondary small">Naked · Negro Mate</div>
                 </td>
                 <td>689 cc</td>
                 <td>2023</td>
                 <td>14.200 km</td>
                 <td>Carlos Mendoza</td>
-                <td><span class="badge badge-warning">En Taller</span></td>
-                <td>
+                <td><span class="badge bg-warning-subtle text-warning border border-warning-subtle">En Taller</span></td>
+                <td class="pe-3">
                   <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-purple-outline btn-sm btn-ver-drawer" title="Ver ficha 
-                    técnica">
+                    <button type="button" class="btn btn-garage btn-sm btn-ver-drawer" title="Ver ficha técnica">
                       <i class="bi bi-eye"></i>
                     </button>
-                    <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-editar-moto" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
                       <i class="bi bi-pencil"></i>
                     </button>
                   </div>
@@ -201,32 +241,37 @@
               <tr
                 data-estado="Lista"
                 data-placa="XLM-92F"
-                data-modelo="Kawasaki Z400"
-                data-cilindraje="399 cc"
+                data-marca="Kawasaki"
+                data-modelo="Z400"
+                data-modelo-completo="Kawasaki Z400"
+                data-cilindraje="399"
                 data-anio="2022"
-                data-km="21.850 km"
+                data-km="21850"
                 data-color="Verde / Negro"
                 data-chasis="JKAEX8B19NDA04512"
                 data-propietario="Laura Sofía Gómez"
+                data-propietario-id="2"
                 data-telefono="320 814 3310"
                 data-servicio="Mantenimiento preventivo 20.000 km"
               >
-                <td><span class="badge badge-purple">XLM-92F</span></td>
+                <td class="ps-3">
+                  <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro); border: 1px solid var(--garage-morado);">XLM-92F</span>
+                </td>
                 <td>
                   <strong>Kawasaki Z400</strong>
-                  <div class="text-muted" style="font-size: 0.8rem;">Sport Naked · Verde/Negro</div>
+                  <div class="text-secondary small">Sport Naked · Verde/Negro</div>
                 </td>
                 <td>399 cc</td>
                 <td>2022</td>
                 <td>21.850 km</td>
                 <td>Laura Gómez</td>
-                <td><span class="badge badge-success">Lista</span></td>
-                <td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Lista</span></td>
+                <td class="pe-3">
                   <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-purple-outline btn-sm btn-ver-drawer" title="Ver ficha técnica">
+                    <button type="button" class="btn btn-garage btn-sm btn-ver-drawer" title="Ver ficha técnica">
                       <i class="bi bi-eye"></i>
                     </button>
-                    <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-editar-moto" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
                       <i class="bi bi-pencil"></i>
                     </button>
                   </div>
@@ -236,32 +281,39 @@
               <tr
                 data-estado="Activa"
                 data-placa="BGT-15E"
-                data-modelo="BMW F 850 GS"
-                data-cilindraje="853 cc"
+                data-marca="BMW"
+                data-modelo="F 850 GS"
+                data-modelo-completo="BMW F 850 GS"
+                data-cilindraje="853"
                 data-anio="2024"
-                data-km="6.400 km"
+                data-km="6400"
                 data-color="Gris Racing"
                 data-chasis="WB10B0905PZ981204"
                 data-propietario="Julián David Rojas"
+                data-propietario-id="3"
                 data-telefono="315 602 7749"
                 data-servicio="Sin orden activa (Último: Cambio de aceite)"
               >
-                <td><span class="badge badge-purple">BGT-15E</span></td>
+                <td class="ps-3">
+                  <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro); border: 1px solid var(--garage-morado);">BGT-15E</span>
+                </td>
                 <td>
                   <strong>BMW F 850 GS</strong>
-                  <div class="text-muted" style="font-size: 0.8rem;">Adventure · Gris Racing</div>
+                  <div class="text-secondary small">Adventure · Gris Racing</div>
                 </td>
                 <td>853 cc</td>
                 <td>2024</td>
                 <td>6.400 km</td>
                 <td>Julián Rojas</td>
-                <td><span class="badge badge-purple">Activa</span></td>
                 <td>
+                  <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro);">Activa</span>
+                </td>
+                <td class="pe-3">
                   <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-purple-outline btn-sm btn-ver-drawer" title="Ver ficha técnica">
-                       <i class="bi bi-eye"></i>
+                    <button type="button" class="btn btn-garage btn-sm btn-ver-drawer" title="Ver ficha técnica">
+                      <i class="bi bi-eye"></i>
                     </button>
-                    <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-editar-moto" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
                       <i class="bi bi-pencil"></i>
                     </button>
                   </div>
@@ -271,32 +323,37 @@
               <tr
                 data-estado="En Taller"
                 data-placa="RPV-73D"
-                data-modelo="Bajaj Pulsar NS 200 FI"
-                data-cilindraje="199 cc"
+                data-marca="Bajaj"
+                data-modelo="Pulsar NS 200 FI"
+                data-modelo-completo="Bajaj Pulsar NS 200 FI"
+                data-cilindraje="199"
                 data-anio="2021"
-                data-km="38.900 km"
+                data-km="38900"
                 data-color="Negro Eclipse"
                 data-chasis="MD2A36FZ4MCM54321"
                 data-propietario="Mateo Restrepo"
+                data-propietario-id="4"
                 data-telefono="301 923 1184"
                 data-servicio="Revisión sistema de refrigeración y frenos ABS"
               >
-                <td><span class="badge badge-purple">RPV-73D</span></td>
+                <td class="ps-3">
+                  <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro); border: 1px solid var(--garage-morado);">RPV-73D</span>
+                </td>
                 <td>
                   <strong>Bajaj Pulsar NS 200 FI</strong>
-                  <div class="text-muted" style="font-size: 0.8rem;">Street · Negro Eclipse</div>
+                  <div class="text-secondary small">Street · Negro Eclipse</div>
                 </td>
                 <td>199 cc</td>
                 <td>2021</td>
                 <td>38.900 km</td>
                 <td>Mateo Restrepo</td>
-                <td><span class="badge badge-warning">En Taller</span></td>
-                <td>
+                <td><span class="badge bg-warning-subtle text-warning border border-warning-subtle">En Taller</span></td>
+                <td class="pe-3">
                   <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-purple-outline btn-sm btn-ver-drawer" title="Ver ficha técnica">
+                    <button type="button" class="btn btn-garage btn-sm btn-ver-drawer" title="Ver ficha técnica">
                       <i class="bi bi-eye"></i>
                     </button>
-                    <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-editar-moto" data-bs-toggle="modal" data-bs-target="#modalNuevaMoto" title="Editar">
                       <i class="bi bi-pencil"></i>
                     </button>
                   </div>
@@ -305,69 +362,71 @@
             </tbody>
           </table>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   </div>
 
-  <!-- ==================== DRAWER LATERAL DE DETALLE ==================== -->
-  <div class="drawer-backdrop" id="drawerMoto">
-    <div class="drawer-panel">
+  <!-- ==================== OFFCANVAS LATERAL DE DETALLE ==================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="drawerMoto" aria-labelledby="drawerModelo" style="background-color: var(--garage-superficie);">
+    <div class="offcanvas-header border-bottom">
       <div>
-        <div class="d-flex justify-content-between align-items-start mb-4 pb-3" style="border-bottom: 1px solid var(--border-color);">
-          <div>
-            <span class="eyebrow mb-1" id="drawerPlaca">KWR-48G</span>
-            <h3 class="mb-0" id="drawerModelo">Yamaha MT-07</h3>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="btnCerrarDrawer">
-            <i class="bi bi-x-lg"></i>
-          </button>
-        </div>
+        <span class="text-garage text-uppercase fw-semibold small d-block" id="drawerPlaca">KWR-48G</span>
+        <h3 class="h5 fw-bold mb-0 text-white" id="drawerModelo">Yamaha MT-07</h3>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
 
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <div>
         <div class="mb-4">
-          <div class="kpi-label">Propietario Asignado</div>
+          <div class="text-secondary small text-uppercase fw-semibold">Propietario Asignado</div>
           <div class="text-white fw-semibold" id="drawerPropietario">Carlos Andrés Mendoza</div>
-          <div class="text-muted" style="font-size: 0.85rem;" id="drawerTelefono">310 458 9921</div>
+          <div class="text-secondary small" id="drawerTelefono">310 458 9921</div>
         </div>
 
-        <div class="panel-box mb-4">
-          <div class="panel-box-header">
-              <span class="panel-box-title">Ficha Técnica</span>
+        <div class="card mb-4">
+          <div class="card-header bg-transparent fw-semibold small text-uppercase text-garage">
+            Ficha Técnica
           </div>
-          <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--border-color);">
-            <span class="text-muted">Cilindraje</span>
-            <strong id="drawerCilindraje">689 cc</strong>
-          </div>
-          <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--border-color);">
-            <span class="text-muted">Año / Modelo</span>
-            <strong id="drawerAnio">2023</strong>
-          </div>
-          <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--border-color);">
-            <span class="text-muted">Kilometraje Actual</span>
-            <strong id="drawerKm">14.200 km</strong>
-          </div>
-          <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--border-color);">
-            <span class="text-muted">Color</span>
-            <strong id="drawerColor">Negro Mate</strong>
-          </div>
-          <div class="d-flex justify-content-between pt-2">
-            <span class="text-muted">VIN / Chasis</span>
-            <strong style="font-size: 0.82rem;" id="drawerChasis">JYARM04E000019283</strong>
-          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-secondary">Cilindraje</span>
+              <strong id="drawerCilindraje">689 cc</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-secondary">Año / Modelo</span>
+              <strong id="drawerAnio">2023</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-secondary">Kilometraje Actual</span>
+              <strong id="drawerKm">14.200 km</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-secondary">Color</span>
+              <strong id="drawerColor">Negro Mate</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-secondary">VIN / Chasis</span>
+              <strong class="small" id="drawerChasis">JYARM04E000019283</strong>
+            </li>
+          </ul>
         </div>
 
-        <div class="panel-box">
-          <div class="panel-box-header">
-            <span class="panel-box-title">Última Intervención</span>
+        <div class="card">
+          <div class="card-header bg-transparent fw-semibold small text-uppercase text-garage">
+            Última Intervención
           </div>
-          <p class="card-text mb-0" id="drawerServicio">Sincronización y cambio de kit de arrastre</p>
+          <div class="card-body">
+            <p class="card-text mb-0 small" id="drawerServicio">Sincronización y cambio de kit de arrastre</p>
+          </div>
         </div>
       </div>
 
-      <div class="d-flex flex-column gap-2 mt-4">
-        <a href="citas.html" class="btn btn-primary btn-block">
+      <div class="d-grid gap-2 mt-4">
+        <a href="citas.html" class="btn btn-garage">
           <i class="bi bi-calendar-plus"></i> Agendar Cita de Taller
         </a>
-        <button type="button" class="btn btn-outline btn-block" id="btnCerrarDrawerFooter">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">
           Cerrar Panel
         </button>
       </div>
@@ -379,71 +438,65 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h4 class="modal-title" id="modalNuevaMotoLabel">Registrar Motocicleta</h4>
+          <h4 class="modal-title h5 fw-bold" id="modalNuevaMotoLabel">Registrar Motocicleta</h4>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
 
         <form id="formMoto">
           <div class="modal-body">
-            <div class="form-row">
-              <div class="form-group">
+            <div class="row g-3">
+              <div class="col-md-6">
                 <label class="form-label" for="motoPlaca">Placa *</label>
                 <input type="text" id="motoPlaca" class="form-control text-uppercase" placeholder="Ej: KWR-48G" required>
               </div>
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoPropietario">Cliente Propietario *</label>
                 <select id="motoPropietario" class="form-select" required>
-                      <option value="">Seleccione un cliente...</option>
+                  <option value="">Seleccione un cliente...</option>
                   <option value="1">Carlos Andrés Mendoza — CC 1018452190</option>
                   <option value="2">Laura Sofía Gómez — CC 1020789341</option>
                   <option value="3">Julián David Rojas — CC 80194822</option>
                   <option value="4">Mateo Restrepo — CC 1032490112</option>
                 </select>
               </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoMarca">Marca *</label>
                 <input type="text" id="motoMarca" class="form-control" placeholder="Ej: Yamaha, Kawasaki, BMW..." required>
               </div>
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoModelo">Línea / Modelo *</label>
                 <input type="text" id="motoModelo" class="form-control" placeholder="Ej: MT-07, Z400, Pulsar NS 200" required>
               </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoCilindraje">Cilindraje (cc) *</label>
                 <input type="number" id="motoCilindraje" class="form-control" placeholder="Ej: 689" required>
               </div>
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoAnio">Año *</label>
                 <input type="number" id="motoAnio" class="form-control" placeholder="Ej: 2024" min="1980" max="2027" required>
               </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoKm">Kilometraje Actual</label>
                 <input type="number" id="motoKm" class="form-control" placeholder="Ej: 14200">
               </div>
-              <div class="form-group">
+              <div class="col-md-6">
                 <label class="form-label" for="motoColor">Color</label>
                 <input type="text" id="motoColor" class="form-control" placeholder="Ej: Negro Mate">
               </div>
-            </div>
 
-            <div class="form-group mb-0">
-              <label class="form-label" for="motoChasis">Número de Chasis / VIN</label>
-              <input type="text" id="motoChasis" class="form-control text-uppercase" placeholder="17 caracteres alfanuméricos">
+              <div class="col-12">
+                <label class="form-label" for="motoChasis">Número de Chasis / VIN</label>
+                <input type="text" id="motoChasis" class="form-control text-uppercase" placeholder="17 caracteres alfanuméricos">
+              </div>
             </div>
           </div>
 
           <div class="modal-footer">
-            <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-primary">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-garage">
               <i class="bi bi-check2"></i> Guardar Motocicleta
             </button>
           </div>
@@ -455,14 +508,8 @@
   <!-- Bootstrap 5.3.9 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Lógica UI (Sidebar móvil, filtros en vivo y Drawer de detalle) -->
+  <!-- Lógica UI (Filtros en vivo, Offcanvas de detalle y Modal) -->
   <script>
-    const sidebar = document.getElementById('sidebar');
-      const btnToggleSidebar = document.getElementById('btnToggleSidebar');
-    if (btnToggleSidebar) {
-      btnToggleSidebar.addEventListener('click', () => sidebar.classList.toggle('open'));
-    }
-
     // Filtro por texto y estado
     const inputBuscar = document.getElementById('inputBuscarMoto');
     const filtroEstado = document.getElementById('filtroEstado');
@@ -482,34 +529,52 @@
     inputBuscar.addEventListener('input', filtrarTabla);
     filtroEstado.addEventListener('change', filtrarTabla);
 
-    // Drawer de ficha técnica
-    const drawer = document.getElementById('drawerMoto');
-    const cerrarDrawer = () => drawer.classList.remove('open');
+    // Offcanvas de ficha técnica
+    const drawerElement = document.getElementById('drawerMoto');
+    const drawerInstance = bootstrap.Offcanvas.getOrCreateInstance(drawerElement);
 
     document.querySelectorAll('.btn-ver-drawer').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const fila = e.currentTarget.closest('tr');
         document.getElementById('drawerPlaca').textContent = fila.dataset.placa;
-        document.getElementById('drawerModelo').textContent = fila.dataset.modelo;
+        document.getElementById('drawerModelo').textContent = fila.dataset.modeloCompleto;
         document.getElementById('drawerPropietario').textContent = fila.dataset.propietario;
         document.getElementById('drawerTelefono').textContent = fila.dataset.telefono;
-        document.getElementById('drawerCilindraje').textContent = fila.dataset.cilindraje;
+        document.getElementById('drawerCilindraje').textContent = fila.dataset.cilindraje + ' cc';
         document.getElementById('drawerAnio').textContent = fila.dataset.anio;
-        document.getElementById('drawerKm').textContent = fila.dataset.km;
+        document.getElementById('drawerKm').textContent = Number(fila.dataset.km).toLocaleString('es-CO') + ' km';
         document.getElementById('drawerColor').textContent = fila.dataset.color;
         document.getElementById('drawerChasis').textContent = fila.dataset.chasis;
         document.getElementById('drawerServicio').textContent = fila.dataset.servicio;
-        drawer.classList.add('open');
+        drawerInstance.show();
       });
     });
 
-    document.getElementById('btnCerrarDrawer').addEventListener('click', cerrarDrawer);
-    document.getElementById('btnCerrarDrawerFooter').addEventListener('click', cerrarDrawer);
-    drawer.addEventListener('click', (e) => {
-      if (e.target === drawer) cerrarDrawer();
+    // Precargar modal en modo Edición o limpiar en modo Registro
+    const modalLabel = document.getElementById('modalNuevaMotoLabel');
+    const formMoto = document.getElementById('formMoto');
+
+    document.getElementById('btnNuevaMoto').addEventListener('click', () => {
+      modalLabel.textContent = 'Registrar Motocicleta';
+      formMoto.reset();
+    });
+
+    document.querySelectorAll('.btn-editar-moto').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const fila = e.currentTarget.closest('tr');
+        modalLabel.textContent = 'Editar Motocicleta · ' + fila.dataset.placa;
+        document.getElementById('motoPlaca').value = fila.dataset.placa;
+        document.getElementById('motoPropietario').value = fila.dataset.propietarioId;
+        document.getElementById('motoMarca').value = fila.dataset.marca;
+        document.getElementById('motoModelo').value = fila.dataset.modelo;
+        document.getElementById('motoCilindraje').value = fila.dataset.cilindraje;
+        document.getElementById('motoAnio').value = fila.dataset.anio;
+        document.getElementById('motoKm').value = fila.dataset.km;
+        document.getElementById('motoColor').value = fila.dataset.color;
+        document.getElementById('motoChasis').value = fila.dataset.chasis;
+      });
     });
   </script>
 
-      
 </body>
 </html>
