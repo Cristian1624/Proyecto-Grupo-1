@@ -1,43 +1,64 @@
-
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moto Pro Taller</title>
+    <title>Iniciar Sesión - Moto Pro Taller</title>
+    <!-- Bootstrap 5.3 e Iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Hoja de estilos simplificada -->
     <link rel="stylesheet" href="../CSS/styles.css">
 </head>
+<body>
 
+    <main class="login-fondo">
+        <div class="login-card">
+            <!-- Encabezado de la tarjeta -->
+            <div class="login-encabezado">
+                <span class="text-garage text-uppercase fw-bold small">Moto Pro Taller</span>
+                <h1 class="h3 fw-bold">INICIAR SESIÓN</h1>
+                <p class="text-secondary small mb-0">
+                    Accede a tu cuenta para gestionar tus citas y el historial de servicios.
+                </p>
+            </div>
 
-<main class="auth-layout">
-    <div class="auth-visual" style="background-image: url('../imagenes/Logo.png');">
-        <div class="auth-visual-content">
-            <span class="eyebrow">Tu taller de confianza</span>
-            <h2>BIENVENIDO</h2>
+            <!-- Formulario con clases nativas de Bootstrap -->
+            <form action="Admin.dashboard.html" method="POST">
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input type="email" id="correo" class="form-control" placeholder="tu@correo.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="clave" class="form-label">Contraseña</label>
+                    <input type="password" id="clave" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="recordarme">
+                        <label class="form-check-label small text-secondary" for="recordarme">
+                            Recordarme
+                        </label>
+                    </div>
+                    <a href="#" class="text-garage small text-decoration-none">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn btn-garage w-100">Ingresar</button>
+            </form>
+
+            <!-- Pie de tarjeta con enlaces de navegación -->
+            <p class="login-pie">
+                ¿No tienes cuenta? <a href="regis_cliente.html" class="text-garage text-decoration-none fw-semibold">Regístrate aquí</a>
+                <br>
+                <a href="index.html" class="text-secondary text-decoration-none d-inline-block mt-2">
+                    <i class="bi bi-arrow-left"></i> Volver al inicio
+                </a>
+            </p>
         </div>
-    </div>
+    </main>
 
-    <div class="auth-panel">
-        <a href="index.html" class="back-link">← Volver al inicio</a>
-        <div class="auth-header">
-            <span class="eyebrow">Moto Pro Taller</span>
-            <h1>INICIAR SESIÓN</h1>
-            <p>Accede a tu cuenta para gestionar tus citas y el historial de servicios.</p>
-        </div>
-
-        <form action="Admin.dashboard.html" method="POST" class="auth-form">
-            <div class="form-group">
-                <label class="form-label">Correo electrónico</label>
-                <input type="email" class="form-control" placeholder="tu@correo.com" required>
-            </div>
-            <div class="form-group">
-                <label class="form-label">Contraseña</label>
-                <input type="password" class="form-control" placeholder="••••••••" required>
-            </div>
-            <div class="form-helper">
-                <a href="#">¿Olvidaste tu contraseña?</a>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
-        </form>
-
-        
-    </div>
-</main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
