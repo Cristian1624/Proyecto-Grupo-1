@@ -1,0 +1,244 @@
+/* =============================================
+   Garage Evil - Hoja de estilos del prototipo
+   ============================================= */
+
+/* ---------- 1. Variables de marca ---------- */
+:root,
+[data-bs-theme="dark"] {
+    /* Morado principal de Garage Evil */
+    --garage-morado: #7c3aed;
+    /* Morado oscuro para estados hover y active */
+    --garage-morado-oscuro: #6d28d9;
+    /* Morado claro para textos destacados */
+    --garage-morado-claro: #a78bfa;
+    /* Negro profundo y superficies oscuras */
+    --garage-negro: #09090b;
+    --garage-superficie: #141418;
+    --garage-borde: #27272a;
+    /* Ancho del menú lateral */
+    --sidebar-ancho: 250px;
+
+    /* Sincronización básica con el tema oscuro de Bootstrap */
+    --bs-body-bg: var(--garage-negro);
+    --bs-body-color: #ffffff;
+    --bs-card-bg: var(--garage-superficie);
+    --bs-border-color: var(--garage-borde);
+}
+
+/* ---------- 2. Generales y personalización de Bootstrap ---------- */
+body {
+    margin: 0;
+    background-color: var(--garage-negro);
+    color: #ffffff;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Texto morado Garage Evil */
+.text-garage {
+    color: var(--garage-morado-claro);
+}
+
+/* Botón con los colores de Garage Evil usando las variables de Bootstrap */
+/* Se usa junto a btn: class="btn btn-garage" */
+.btn-garage {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--garage-morado);
+    --bs-btn-border-color: var(--garage-morado);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--garage-morado-oscuro);
+    --bs-btn-hover-border-color: var(--garage-morado-oscuro);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--garage-morado-oscuro);
+    --bs-btn-active-border-color: var(--garage-morado-oscuro);
+}
+
+/* Campos, listas desplegables y casillas con foco */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--garage-morado);
+    box-shadow: 0 0 0 .25rem rgba(124, 58, 237, .25);
+}
+
+/* Casilla o interruptor marcado */
+.form-check-input:checked {
+    background-color: var(--garage-morado);
+    border-color: var(--garage-morado);
+}
+
+/* ---------- 3. Login y registro ---------- */
+.login-fondo {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, var(--garage-negro), #2e1065);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--garage-superficie);
+    color: #ffffff;
+    border: 1px solid var(--garage-borde);
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    box-sizing: border-box;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .6);
+}
+
+/* Variante más ancha para el formulario de registro */
+.login-card.ancha {
+    max-width: 680px;
+}
+
+.login-encabezado {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.login-encabezado h1 {
+    color: #ffffff;
+    margin: .25rem 0;
+}
+
+.login-pie {
+    text-align: center;
+    font-size: .875rem;
+    color: #a1a1aa;
+    margin: 1.25rem 0 0;
+}
+
+/* ---------- 4. Panel: menú lateral ---------- */
+.sidebar {
+    background-color: #0f0f12 !important;
+    color: #ffffff;
+    border-right: 1px solid var(--garage-borde);
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, .75);
+    border-radius: .5rem;
+    margin-bottom: .25rem;
+}
+
+.sidebar .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .08);
+}
+
+.sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: var(--garage-morado);
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--sidebar-ancho);
+    }
+
+    .sidebar .offcanvas-body {
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    .contenido {
+        margin-left: var(--sidebar-ancho);
+    }
+}
+
+/* ---------- 5. Panel: tarjetas de indicadores ---------- */
+.tarjeta-kpi {
+    background-color: var(--garage-superficie);
+    border: 1px solid var(--garage-borde);
+    border-left: 4px solid var(--garage-morado);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.tarjeta-kpi:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .5rem 1rem rgba(124, 58, 237, .2) !important;
+}
+
+.icono-kpi {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .75rem;
+    background-color: rgba(124, 58, 237, .15);
+    color: var(--garage-morado-claro);
+    font-size: 1.5rem;
+}
+
+/* ---------- 6. Módulos de gestión ---------- */
+/* Círculo con las iniciales del usuario o cliente */
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--garage-morado);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: .85rem;
+    flex-shrink: 0;
+}
+
+/* Paginación de Bootstrap en morado */
+.pagination {
+    --bs-pagination-color: var(--garage-morado-claro);
+    --bs-pagination-bg: var(--garage-superficie);
+    --bs-pagination-border-color: var(--garage-borde);
+    --bs-pagination-hover-color: #ffffff;
+    --bs-pagination-hover-bg: var(--garage-morado-oscuro);
+    --bs-pagination-hover-border-color: var(--garage-morado-oscuro);
+    --bs-pagination-active-bg: var(--garage-morado);
+    --bs-pagination-active-border-color: var(--garage-morado);
+}
+
+/* Tarjeta punteada para agregar nueva categoría, moto o servicio */
+.tarjeta-agregar {
+    border: 2px dashed #3f3f46;
+    background-color: transparent;
+    color: #a1a1aa;
+    min-height: 200px;
+    transition: border-color .2s, color .2s;
+}
+
+.tarjeta-agregar:hover {
+    border-color: var(--garage-morado);
+    color: var(--garage-morado-claro);
+}
+
+/* Cuadro para ícono o foto de repuesto / motocicleta */
+.miniatura {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .5rem;
+    background-color: rgba(124, 58, 237, .15);
+    color: var(--garage-morado-claro);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* Lista de categorías o servicios con ítem activo en morado */
+.list-group {
+    --bs-list-group-bg: var(--garage-superficie);
+    --bs-list-group-border-color: var(--garage-borde);
+    --bs-list-group-color: #ffffff;
+    --bs-list-group-active-bg: var(--garage-morado);
+    --bs-list-group-active-border-color: var(--garage-morado);
+}
