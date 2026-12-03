@@ -4,67 +4,124 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Repuestos | Garage Evil</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/styles.css">
-
 </head>
 <body>
 
-<div class="admin-layout">
-
-    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu"
-           data-bs-backdrop="false" style="background-color: var(--bg-secondary) !important;">
-
-        <div class="sidebar-header justify-content-between">
-            <a href="dashboard.html" class="brand-logo" id="tituloMenu">
-                <span class="brand-badge">G</span> GARAGE <span>EVIL</span>
+    <!-- Menú lateral (clases del CSS corto: .sidebar, .nav-link, .avatar, .text-garage) -->
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom">
+            <a href="dashboard.html" class="text-decoration-none text-white fw-bold fs-5" id="tituloMenu">
+                GARAGE <span class="text-garage">EVIL</span>
             </a>
             <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
         </div>
 
-        <div class="user-chip px-4 py-3 border-bottom">
-            <span class="avatar-square">AD</span>
-            <div class="user-chip-info text-start">
-                <div class="user-chip-name">Administrador</div>
-                <div class="user-chip-role">nombre@gmail.com</div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <!-- Logo en escritorio -->
+            <div class="d-none d-lg-block pb-3 mb-3 border-bottom">
+                <a href="dashboard.html" class="text-decoration-none text-white fw-bold fs-4">
+                    GARAGE <span class="text-garage">EVIL</span>
+                </a>
             </div>
-        </div>
 
-        <!-- Enlaces. La página actual lleva "active" y aria-current="page". -->
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="sidebar-link"><span class="nav-code">DS</span><span class="text">Panel general</span></a>
-            <a href="clientes.html" class="sidebar-link"><span class="nav-code">CL</span><span class="text">Clientes</span></a>
-            <a href="motocicletas.html" class="sidebar-link"><span class="nav-code">MT</span> <span class="text">Motocicletas</span></a>
-            <a href="citas.html" class="sidebar-link"><span class="nav-code">CT</span><span class="text">Citas</span></a>
-            <a href="servicios.html" class="sidebar-link"><span class="nav-code">SR</span><span class="text">Servicios</span></a>
-            <a href="categorias.html" class="sidebar-link"><span class="nav-code">CA</span><span class="text">Categorías</span></a>
-            <a href="sub_cateogorias.html" class="sidebar-link"><span class="nav-code">SC</span> <span class="text">Subcategorías</span></a>
-            <a href="repuestos.html" class="sidebar-link active" aria-current="page"><span class="nav-code">RP</span> <span class="text">Repuestos</span></a>
-            <a href="reportes.html" class="sidebar-link"><span class="nav-code">RE</span><span class="text">Reportes</span></a>
+            <!-- Perfil de usuario -->
+            <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
+                <span class="avatar">AD</span>
+                <div class="lh-sm">
+                    <div class="fw-semibold small">Administrador</div>
+                    <div class="text-secondary small">nombre@gmail.com</div>
+                </div>
+            </div>
 
-        </nav>
+            <!-- Navegación -->
+            <nav class="nav flex-column mb-auto">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="bi bi-speedometer2 me-2"></i> Panel general
+                </a>
+                <a href="clientes.html" class="nav-link">
+                    <i class="bi bi-people me-2"></i> Clientes
+                </a>
+                <a href="motocicletas.html" class="nav-link">
+                    <i class="bi bi-bicycle me-2"></i> Motocicletas
+                </a>
+                <a href="citas.html" class="nav-link">
+                    <i class="bi bi-calendar-check me-2"></i> Citas
+                </a>
+                <a href="servicios.html" class="nav-link">
+                    <i class="bi bi-wrench-adjustable me-2"></i> Servicios
+                </a>
+                <a href="categorias.html" class="nav-link">
+                    <i class="bi bi-tags me-2"></i> Categorías
+                </a>
+                <a href="sub_cateogorias.html" class="nav-link">
+                    <i class="bi bi-tag me-2"></i> Subcategorías
+                </a>
+                <a href="repuestos.html" class="nav-link active" aria-current="page">
+                    <i class="bi bi-box-seam me-2"></i> Repuestos
+                </a>
+                <a href="reportes.html" class="nav-link">
+                    <i class="bi bi-bar-chart-line me-2"></i> Reportes
+                </a>
+            </nav>
 
-        <div class="sidebar-footer">
-            <a href="login.html" class="=btn btn-outline btn-sm w-100"><i class="bi bi-box-arrow-left"></i>Cerrar Sesion</a>
-
+            <!-- Botón salir -->
+            <div class="pt-3 border-top">
+                <a href="login.html" class="btn btn-outline-secondary btn-sm w-100">
+                    <i class="bi bi-box-arrow-left me-1"></i> Cerrar Sesión
+                </a>
+            </div>
         </div>
     </aside>
 
-    <div class="admin-main">
-        <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-outline btn-sm d-lg-none" 
-            type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" 
-            aria-controls="menuLateral" aria-label="Abrir menu">
-            <i class="bi bi-list"></i>
+    <!-- Contenido principal (usa .contenido del CSS corto) -->
+    <div class="contenido">
+        
+        <!-- Barra superior -->
+        <header class="d-flex align-items-center justify-content-between p-3 p-lg-4 border-bottom">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-secondary btn-sm d-lg-none" 
+                        type="button" 
+                        data-bs-toggle="offcanvas" 
+                        data-bs-target="#menuLateral" 
+                        aria-controls="menuLateral" 
+                        aria-label="Abrir menú">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <h1 class="h4 mb-0 fw-bold">Gestión de Repuestos</h1>
+            </div>
 
+            <button type="button" class="btn btn-garage btn-sm">
+                <i class="bi bi-plus-lg me-1"></i> Nuevo Repuesto
             </button>
+        </header>
 
-        </div>
+        <!-- Área de trabajo -->
+        <main class="p-3 p-lg-4">
+            <!-- Ejemplo de cómo usar .tarjeta-kpi, .icono-kpi y .miniatura de tu CSS corto -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card tarjeta-kpi p-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icono-kpi">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div>
+                                <div class="text-secondary small">Total Repuestos</div>
+                                <div class="fs-4 fw-bold">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aquí agregas tu buscador y tabla de repuestos -->
+        </main>
+
     </div>
 
-
-    
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
