@@ -12,7 +12,7 @@
 </head>
 <body>
 
-    <!-- SIDEBAR ADMINISTRADOR (offcanvas-lg nativo de Bootstrap) -->
+    <!-- SIDEBAR ADMINISTRADOR -->
     <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral">
         <div class="offcanvas-header border-bottom">
             <h5 class="offcanvas-title fw-bold">
@@ -28,7 +28,7 @@
                 <span><span class="text-garage">GARAGE</span> EVIL</span>
             </a>
 
-            <!-- Tarjeta Administrador usando .avatar -->
+            <!-- Tarjeta Administrador -->
             <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
                 <div class="avatar">AD</div>
                 <div class="lh-sm">
@@ -37,10 +37,10 @@
                 </div>
             </div>
 
-            <!-- Navegación con .nav-link de Bootstrap -->
+            <!-- Navegación lateral -->
             <ul class="nav flex-column mb-auto">
                 <li class="nav-item">
-                    <a href="dashboard.html" class="nav-link active">
+                    <a href="Admin.dashboard.html" class="nav-link active">
                         <i class="bi bi-speedometer2 me-2"></i> Panel General
                     </a>
                 </li>
@@ -95,12 +95,11 @@
         </div>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL (.contenido definido en styles.css) -->
+    <!-- CONTENIDO PRINCIPAL -->
     <div class="contenido">
         <!-- Barra superior -->
         <header class="navbar border-bottom px-4 py-3">
             <div class="d-flex align-items-center gap-2">
-                <!-- Botón para abrir sidebar en celular -->
                 <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
                     <i class="bi bi-list"></i>
                 </button>
@@ -112,88 +111,98 @@
                     <div class="text-secondary text-uppercase" style="font-size: 0.7rem;">SÁBADO</div>
                     <div class="fw-semibold small">26 Sep 2026</div>
                 </div>
-                <span class="badge" style="background-color: var(--garage-morado);">4 Notificaciones</span>
+                <a href="citas.html" class="badge text-decoration-none" style="background-color: var(--garage-morado);">4 Notificaciones</a>
             </div>
         </header>
 
         <!-- Cuerpo del Dashboard -->
         <main class="p-4">
-            <!-- 5 KPIs SUPERIORES usando .tarjeta-kpi e .icono-kpi -->
+            <!-- 5 KPIs SUPERIORES COMO ACCESOS DIRECTOS -->
             <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 mb-4">
+                <!-- Acceso a Citas -->
                 <div class="col">
-                    <div class="card tarjeta-kpi h-100">
+                    <div class="card tarjeta-kpi h-100 position-relative">
                         <div class="card-body d-flex align-items-center justify-content-between">
                             <div>
                                 <div class="text-secondary small text-uppercase">Citas Hoy</div>
                                 <div class="fs-3 fw-bold">4</div>
-                                <div class="text-secondary small">1 completadas</div>
+                                <div class="text-secondary small">Ir a agenda →</div>
                             </div>
                             <div class="icono-kpi"><i class="bi bi-calendar-event"></i></div>
+                            <a href="citas.html" class="stretched-link" aria-label="Ir a Citas"></a>
                         </div>
                     </div>
                 </div>
 
+                <!-- Acceso a Clientes -->
                 <div class="col">
-                    <div class="card tarjeta-kpi h-100">
+                    <div class="card tarjeta-kpi h-100 position-relative">
                         <div class="card-body d-flex align-items-center justify-content-between">
                             <div>
-                                <div class="text-secondary small text-uppercase">Pendientes</div>
-                                <div class="fs-3 fw-bold">4</div>
-                                <div class="text-secondary small">Requieren atención</div>
+                                <div class="text-secondary small text-uppercase">Clientes</div>
+                                <div class="fs-3 fw-bold">28</div>
+                                <div class="text-secondary small">Ver directorio →</div>
                             </div>
-                            <div class="icono-kpi"><i class="bi bi-clock-history"></i></div>
+                            <div class="icono-kpi"><i class="bi bi-people"></i></div>
+                            <a href="clientes.html" class="stretched-link" aria-label="Ir a Clientes"></a>
                         </div>
                     </div>
                 </div>
 
+                <!-- Acceso a Motocicletas -->
                 <div class="col">
-                    <div class="card tarjeta-kpi h-100">
+                    <div class="card tarjeta-kpi h-100 position-relative">
                         <div class="card-body d-flex align-items-center justify-content-between">
                             <div>
-                                <div class="text-secondary small text-uppercase">En Progreso</div>
-                                <div class="fs-3 fw-bold">1</div>
-                                <div class="text-secondary small">En taller ahora</div>
+                                <div class="text-secondary small text-uppercase">Motocicletas</div>
+                                <div class="fs-3 fw-bold">34</div>
+                                <div class="text-secondary small">1 en taller ahora →</div>
                             </div>
-                            <div class="icono-kpi"><i class="bi bi-wrench-adjustable"></i></div>
+                            <div class="icono-kpi"><i class="bi bi-bicycle"></i></div>
+                            <a href="motocicletas.html" class="stretched-link" aria-label="Ir a Motocicletas"></a>
                         </div>
                     </div>
                 </div>
 
+                <!-- Acceso a Repuestos -->
                 <div class="col">
-                    <div class="card tarjeta-kpi h-100">
+                    <div class="card tarjeta-kpi h-100 position-relative">
                         <div class="card-body d-flex align-items-center justify-content-between">
                             <div>
-                                <div class="text-secondary small text-uppercase">Completadas</div>
-                                <div class="fs-3 fw-bold">2</div>
-                                <div class="text-secondary small">Este mes</div>
+                                <div class="text-secondary small text-uppercase">Repuestos</div>
+                                <div class="fs-3 fw-bold">62</div>
+                                <div class="text-secondary small">3 stock bajo →</div>
                             </div>
-                            <div class="icono-kpi"><i class="bi bi-check2-circle"></i></div>
+                            <div class="icono-kpi"><i class="bi bi-box-seam"></i></div>
+                            <a href="repuestos.html" class="stretched-link" aria-label="Ir a Repuestos"></a>
                         </div>
                     </div>
                 </div>
 
+                <!-- Acceso a Reportes -->
                 <div class="col">
-                    <div class="card tarjeta-kpi h-100">
+                    <div class="card tarjeta-kpi h-100 position-relative">
                         <div class="card-body d-flex align-items-center justify-content-between">
                             <div>
                                 <div class="text-secondary small text-uppercase">Ingresos Mes</div>
                                 <div class="fs-4 fw-bold text-garage">$510.000</div>
-                                <div class="text-secondary small">Completados</div>
+                                <div class="text-secondary small">Ver reportes →</div>
                             </div>
-                            <div class="icono-kpi"><i class="bi bi-cash-stack"></i></div>
+                            <div class="icono-kpi"><i class="bi bi-bar-chart"></i></div>
+                            <a href="reportes.html" class="stretched-link" aria-label="Ir a Reportes"></a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- BLOQUE INFERIOR DIVIDIDO (Grilla 7 y 5 columnas de Bootstrap) -->
-            <div class="row g-4">
-                <!-- Citas de Hoy -->
+            <!-- BLOQUE CENTRAL DIVIDIDO (Previsualización de Citas y Servicios) -->
+            <div class="row g-4 mb-4">
+                <!-- Vista previa de Citas -> redirige a citas.html -->
                 <div class="col-lg-7">
-                    <div class="card h-100">
+                    <div class="card h-100 position-relative">
                         <div class="card-header d-flex justify-content-between align-items-center py-3">
                             <h2 class="h6 fw-bold mb-0">CITAS DE HOY — 2026-09-26</h2>
-                            <a href="citas.html" class="text-garage small fw-bold text-decoration-none">VER TODAS →</a>
+                            <a href="citas.html" class="text-garage small fw-bold text-decoration-none stretched-link">GESTIONAR CITAS →</a>
                         </div>
                         <div class="list-group list-group-flush">
                             <div class="list-group-item d-flex justify-content-between align-items-center py-3">
@@ -243,14 +252,14 @@
                     </div>
                 </div>
 
-                <!-- Resumen de Estados y Mecánicos -->
+                <!-- Vista previa de Estados y Servicios -> redirige a servicios.html -->
                 <div class="col-lg-5">
-                    <div class="card h-100">
-                        <div class="card-header py-3">
-                            <h2 class="h6 fw-bold mb-0">RESUMEN DE ESTADOS</h2>
+                    <div class="card h-100 position-relative">
+                        <div class="card-header d-flex justify-content-between align-items-center py-3">
+                            <h2 class="h6 fw-bold mb-0">RESUMEN DE SERVICIOS</h2>
+                            <a href="servicios.html" class="text-garage small fw-bold text-decoration-none stretched-link">VER SERVICIOS →</a>
                         </div>
                         <div class="card-body">
-                            <!-- Barras de progreso nativas de Bootstrap (.progress) -->
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between small mb-1">
                                     <span class="text-secondary">PENDIENTE</span>
@@ -316,6 +325,51 @@
                                 </div>
                                 <span class="text-secondary small">2 citas</span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE INFERIOR: VISTA PREVIA DE CATÁLOGO E INVENTARIO -->
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                <!-- Acceso a Categorías -->
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-tags text-garage me-2"></i>Categorías</span>
+                                <span class="badge text-bg-secondary">6 activas</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Motor, Frenos, Suspensión, Sistema Eléctrico...</p>
+                            <a href="categorias.html" class="stretched-link" aria-label="Ir a Categorías"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acceso a Subcategorías -->
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-diagram-2 text-garage me-2"></i>Subcategorías</span>
+                                <span class="badge text-bg-secondary">18 registradas</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Pastillas, Discos, Kit de Arrastre, Aceites...</p>
+                            <a href="sub_cateogorias.html" class="stretched-link" aria-label="Ir a Subcategorías"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acceso a Repuestos -->
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-box-seam text-garage me-2"></i>Inventario Rápido</span>
+                                <span class="badge text-bg-danger">3 por agotar</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Aceite Motul 7100, Filtro K&N, Bujía NGK Iridium...</p>
+                            <a href="repuestos.html" class="stretched-link" aria-label="Ir a Repuestos"></a>
                         </div>
                     </div>
                 </div>
