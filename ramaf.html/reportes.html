@@ -12,393 +12,430 @@
 </head>
 <body>
 
-  <!-- SIDEBAR LATERAL -->
-  <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
-    <div class="offcanvas-header border-bottom">
-      <a href="dashboard.html" class="text-decoration-none text-white fw-bold fs-5 d-flex align-items-center gap-2" id="adminSidebarLabel">
-        <span class="badge" style="background-color: var(--garage-morado);">GE</span>
-        <span>GARAGE <span class="text-garage">EVIL</span></span>
-      </a>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Cerrar"></button>
-    </div>
-
-    <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
-      <div>
-        <!-- Marca visible en escritorio -->
-        <div class="d-none d-lg-block pb-3 mb-3 border-bottom">
-          <a href="dashboard.html" class="text-decoration-none text-white fw-bold fs-5 d-flex align-items-center gap-2">
-            <span class="badge" style="background-color: var(--garage-morado);">GE</span>
-            <span>GARAGE <span class="text-garage">EVIL</span></span>
-          </a>
+    <!-- ===================== MENÚ LATERAL ===================== -->
+    <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <a href="dashboard.html" class="text-decoration-none text-white fw-bold fs-5 d-flex align-items-center gap-2" id="adminSidebarLabel">
+                <span class="badge" style="background-color: var(--garage-morado);">GE</span>
+                <span>GARAGE <span class="text-garage">EVIL</span></span>
+            </a>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Cerrar"></button>
         </div>
 
-        <!-- Navegación -->
-        <nav class="nav flex-column">
-          <a href="dashboard.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">PG</span> PANEL GENERAL
-          </a>
-          <a href="clientes.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">CL</span> CLIENTES
-          </a>
-          <a href="motocicletas.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">MT</span> MOTOCICLETAS
-          </a>
-          <a href="citas.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">CI</span> CITAS
-          </a>
-          <a href="servicios.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">SE</span> SERVICIOS
-          </a>
-          <a href="categorias.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">CA</span> CATEGORÍAS
-          </a>
-          <a href="sub_cateogorias.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">SC</span> SUBCATEGORÍAS
-          </a>
-          <a href="repuestos.html" class="nav-link d-flex align-items-center gap-2">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis">RP</span> REPUESTOS
-          </a>
-          <a href="reportes.html" class="nav-link active d-flex align-items-center gap-2">
-            <span class="badge bg-dark text-white">RE</span> REPORTES
-          </a>
+        <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
+            <div>
+                <div class="d-none d-lg-block pb-3 mb-3 border-bottom">
+                    <a href="dashboard.html" class="text-decoration-none text-white fw-bold fs-5 d-flex align-items-center gap-2">
+                        <span class="badge" style="background-color: var(--garage-morado);">GE</span>
+                        <span>GARAGE <span class="text-garage">EVIL</span></span>
+                    </a>
+                </div>
+
+                <!-- Navegación -->
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">PG</span>
+                            <i class="bi bi-speedometer2"></i>
+                            <span>PANEL GENERAL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="clientes.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">CL</span>
+                            <i class="bi bi-people"></i>
+                            <span>CLIENTES</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="motocicletas.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">MT</span>
+                            <i class="bi bi-bicycle"></i>
+                            <span>MOTOCICLETAS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="citas.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">CI</span>
+                            <i class="bi bi-calendar-check"></i>
+                            <span>CITAS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="servicios.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">SE</span>
+                            <i class="bi bi-tools"></i>
+                            <span>SERVICIOS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categorias.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">CA</span>
+                            <i class="bi bi-tags"></i>
+                            <span>CATEGORÍAS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sub_cateogorias.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">SC</span>
+                            <i class="bi bi-diagram-3"></i>
+                            <span>SUBCATEGORÍAS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="repuestos.html" class="nav-link d-flex align-items-center gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">RP</span>
+                            <i class="bi bi-box-seam"></i>
+                            <span>REPUESTOS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="reportes.html" class="nav-link active d-flex align-items-center gap-2" aria-current="page">
+                            <span class="badge bg-dark text-white">RE</span>
+                            <i class="bi bi-bar-chart-line"></i>
+                            <span>REPORTES</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pie de usuario -->
+            <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar">AD</div>
+                    <div class="lh-sm">
+                        <div class="fw-semibold small text-white">Administrador</div>
+                        <div class="text-secondary" style="font-size: 0.75rem;">Garage Evil · Bogotá</div>
+                    </div>
+                </div>
+                <a href="login.html" class="text-secondary" title="Cerrar sesión">
+                    <i class="bi bi-box-arrow-right fs-5"></i>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================== ZONA DERECHA ===================== -->
+    <div class="contenido min-vh-100 d-flex flex-column">
+
+        <!-- Barra superior -->
+        <nav class="navbar border-bottom px-4 py-3 sticky-top" style="background-color: var(--garage-superficie);">
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Abrir menú">
+                    <i class="bi bi-list"></i>
+                </button>
+                <span class="text-secondary small text-uppercase fw-semibold">Administración / Reportes</span>
+            </div>
+
+            <span class="badge rounded-pill px-3 py-2" style="background-color: rgba(124, 58, 237, 0.15); color: var(--garage-morado-claro); border: 1px solid var(--garage-morado);">
+                Periodo: Noviembre 2026
+            </span>
         </nav>
-      </div>
 
-      <!-- Pie de usuario -->
-      <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center gap-2">
-          <div class="avatar">AD</div>
-          <div class="lh-sm">
-            <div class="fw-semibold small text-white">Administrador</div>
-            <div class="text-secondary" style="font-size: 0.75rem;">Garage Evil · Bogotá</div>
-          </div>
-        </div>
-        <a href="login.html" class="text-secondary" title="Cerrar sesión">
-          <i class="bi bi-box-arrow-right fs-5"></i>
-        </a>
-      </div>
-    </div>
-  </aside>
+        <!-- Área de contenido -->
+        <main class="p-3 p-md-4">
 
-  <!-- CONTENEDOR PRINCIPAL -->
-  <main class="contenido min-vh-100 d-flex flex-column">
-
-    <!-- Barra superior -->
-    <header class="border-bottom px-4 py-3 d-flex align-items-center justify-content-between" style="background-color: var(--garage-superficie);">
-      <div class="d-flex align-items-center gap-3">
-        <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar">
-          <i class="bi bi-list"></i>
-        </button>
-        <span class="text-secondary small text-uppercase fw-semibold">Administración / Reportes</span>
-      </div>
-
-      <span class="badge rounded-pill px-3 py-2" style="background-color: rgba(124, 58, 237, 0.15); color: var(--garage-morado-claro); border: 1px solid var(--garage-morado);">
-        Periodo: Noviembre 2026
-      </span>
-    </header>
-
-    <!-- Área de contenido -->
-    <div class="container-fluid p-4">
-
-      <!-- 1. Encabezado y filtros -->
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="text-garage text-uppercase fw-semibold small d-block mb-1">Módulo Analítico · Garage Evil</span>
-          <h1 class="h3 fw-bold mb-0">Reportes y Rendimiento</h1>
-        </div>
-
-        <div class="d-flex flex-wrap align-items-end gap-2">
-          <div>
-            <label for="rep-desde" class="form-label small text-secondary mb-1">Desde</label>
-            <input type="date" id="rep-desde" class="form-control form-control-sm" value="2026-11-01">
-          </div>
-          <div>
-            <label for="rep-hasta" class="form-label small text-secondary mb-1">Hasta</label>
-            <input type="date" id="rep-hasta" class="form-control form-control-sm" value="2026-11-30">
-          </div>
-          <div>
-            <label for="rep-tipo" class="form-label small text-secondary mb-1">Categoría</label>
-            <select id="rep-tipo" class="form-select form-select-sm">
-              <option value="todos">Todas las ordenes</option>
-              <option value="completadas">Ordenes completadas</option>
-              <option value="pendientes">Ordenes pendientes</option>
-              <option value="canceladas">Ordenes canceladas</option>
-            </select>
-          </div>
-          <button type="button" id="btnFiltrar" class="btn btn-garage btn-sm">
-            <i class="bi bi-funnel"></i> Filtrar
-          </button>
-          <button type="button" id="btnExportar" class="btn btn-outline-light btn-sm">
-            <i class="bi bi-file-earmark-spreadsheet"></i> Exportar
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. Tarjetas KPI -->
-      <div class="row g-3 mb-4">
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card tarjeta-kpi h-100" role="button">
-            <div class="card-body d-flex align-items-center justify-content-between gap-3">
-              <a href="citas.html" class="text-decoration-none text-reset">
+            <!-- 1. Encabezado y filtros -->
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                 <div>
-                  <span class="text-secondary small text-uppercase fw-semibold d-block">Citas registradas</span>
-                  <span class="fs-4 fw-bold text-white d-block my-1">35</span>
-                  <span class="text-secondary small d-block">En el periodo seleccionado</span>
+                    <span class="text-garage text-uppercase fw-semibold small d-block mb-1">Módulo Analítico · Garage Evil</span>
+                    <h1 class="h3 fw-bold mb-1">Reportes y Rendimiento</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 small">
+                           
+                        </ol>
+                    </nav>
                 </div>
-              </a>
-              <div class="icono-kpi">
-                <i class="bi bi-currency-dollar"></i>
-              </div>
+
+                <div class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="rep-desde" class="form-label small text-secondary mb-1">Desde</label>
+                        <input type="date" id="rep-desde" class="form-control form-control-sm" value="2026-11-01">
+                    </div>
+                    <div>
+                        <label for="rep-hasta" class="form-label small text-secondary mb-1">Hasta</label>
+                        <input type="date" id="rep-hasta" class="form-control form-control-sm" value="2026-11-30">
+                    </div>
+                    <div>
+                        <label for="rep-tipo" class="form-label small text-secondary mb-1">Categoría</label>
+                        <select id="rep-tipo" class="form-select form-select-sm">
+                            <option value="todos">Todas las ordenes</option>
+                            <option value="completadas">Ordenes completadas</option>
+                            <option value="pendientes">Ordenes pendientes</option>
+                            <option value="canceladas">Ordenes canceladas</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btnFiltrar" class="btn btn-garage btn-sm">
+                        <i class="bi bi-funnel"></i> Filtrar
+                    </button>
+                    <button type="button" id="btnExportar" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-file-earmark-spreadsheet"></i> Exportar
+                    </button>
+                </div>
             </div>
-          </div>
-        </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card tarjeta-kpi h-100" role="button">
-            <div class="card-body d-flex align-items-center justify-content-between gap-3">
-              <a href="clientes.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
-                <div>
-                  <span class="text-secondary small text-uppercase fw-semibold d-block">Clientes registrados</span>
-                  <span class="fs-4 fw-bold text-white d-block my-1">140</span>
-                  <span class="text-secondary small d-block">Activos en el sistema</span>
+            <!-- 2. Tarjetas KPI -->
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card tarjeta-kpi border-0 shadow-sm h-100" role="button">
+                        <div class="card-body d-flex align-items-center justify-content-between gap-3">
+                            <a href="citas.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
+                                <div>
+                                    <span class="text-secondary small text-uppercase fw-semibold d-block">Citas registradas</span>
+                                    <span class="fs-4 fw-bold text-white d-block my-1">35</span>
+                                    <span class="text-secondary small d-block">En el periodo seleccionado</span>
+                                </div>
+                                <div class="icono-kpi">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="icono-kpi">
-                  <i class="bi bi-check2-circle"></i>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card tarjeta-kpi border-0 shadow-sm h-100" role="button">
+                        <div class="card-body d-flex align-items-center justify-content-between gap-3">
+                            <a href="clientes.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
+                                <div>
+                                    <span class="text-secondary small text-uppercase fw-semibold d-block">Clientes registrados</span>
+                                    <span class="fs-4 fw-bold text-white d-block my-1">140</span>
+                                    <span class="text-secondary small d-block">Activos en el sistema</span>
+                                </div>
+                                <div class="icono-kpi">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-              </a>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card tarjeta-kpi border-0 shadow-sm h-100" role="button">
+                        <div class="card-body d-flex align-items-center justify-content-between gap-3">
+                            <a href="motocicletas.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
+                                <div>
+                                    <span class="text-secondary small text-uppercase fw-semibold d-block">Motocicletas atendidas</span>
+                                    <span class="fs-4 fw-bold text-white d-block my-1">32</span>
+                                    <span class="text-secondary small d-block">Motos unicas atendidas</span>
+                                </div>
+                                <div class="icono-kpi">
+                                    <i class="bi bi-speedometer2"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card tarjeta-kpi border-0 shadow-sm h-100" role="button">
+                        <div class="card-body d-flex align-items-center justify-content-between gap-3">
+                            <a href="servicios.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
+                                <div>
+                                    <span class="text-secondary small text-uppercase fw-semibold d-block">Servicios realizados</span>
+                                    <span class="fs-4 fw-bold text-white d-block my-1">41</span>
+                                    <span class="text-secondary small d-block">Completados en el mes</span>
+                                </div>
+                                <div class="icono-kpi">
+                                    <i class="bi bi-tools"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card tarjeta-kpi h-100" role="button">
-            <div class="card-body d-flex align-items-center justify-content-between gap-3">
-                <a href="motocicletas.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
-              <div>
-                <span class="text-secondary small text-uppercase fw-semibold d-block">Motocicletas atendidas</span>
-                <span class="fs-4 fw-bold text-white d-block my-1">32</span>
-                <span class="text-secondary small d-block">Motos unicas atendidas</span>
-              </div>
-              </a>
-              <div class="icono-kpi">
-                <i class="bi bi-receipt"></i>
-              </div>
+            <!-- 3. Bloque analítico dividido -->
+            <div class="row g-4 mb-4">
+
+                <!-- Estado de las órdenes -->
+                <div class="col-12 col-lg-7">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-transparent d-flex justify-content-between align-items-center py-3">
+                            <h2 class="h6 fw-bold mb-0">Estado de las Órdenes</h2>
+                            <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro);">Resumen general</span>
+                        </div>
+
+                        <div class="card-body d-flex flex-column justify-content-center gap-4">
+
+                            <!-- Completadas -->
+                            <div>
+                                <div class="d-flex justify-content-between small mb-2">
+                                    <span class="text-secondary">Órdenes completadas</span>
+                                    <span class="text-white fw-semibold">30</span>
+                                </div>
+                                <div class="progress" style="height: 10px; background-color: var(--garage-borde);">
+                                    <div class="progress-bar bg-success" style="width: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Pendientes -->
+                            <div>
+                                <div class="d-flex justify-content-between small mb-2">
+                                    <span class="text-secondary">Órdenes pendientes</span>
+                                    <span class="text-white fw-semibold">10</span>
+                                </div>
+                                <div class="progress" style="height: 10px; background-color: var(--garage-borde);">
+                                    <div class="progress-bar" style="width: 25%; background-color: var(--garage-morado);"></div>
+                                </div>
+                            </div>
+
+                            <!-- Canceladas -->
+                            <div>
+                                <div class="d-flex justify-content-between small mb-2">
+                                    <span class="text-secondary">Órdenes canceladas</span>
+                                    <span class="text-white fw-semibold">5</span>
+                                </div>
+                                <div class="progress" style="height: 10px; background-color: var(--garage-borde);">
+                                    <div class="progress-bar bg-danger" style="width: 25%;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productividad técnicos -->
+                <div class="col-12 col-lg-5">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-transparent d-flex justify-content-between align-items-center py-3">
+                            <h2 class="h6 fw-bold mb-0">Órdenes Completadas por Técnico</h2>
+                            <span class="text-secondary small">Noviembre</span>
+                        </div>
+
+                        <div class="list-group list-group-flush">
+
+                            <div class="list-group-item d-flex align-items-center justify-content-between py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar">CM</div>
+                                    <div>
+                                        <strong class="d-block text-white">Carlos Mendoza</strong>
+                                        <span class="text-secondary small">Órdenes completadas</span>
+                                    </div>
+                                </div>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">29 órdenes</span>
+                            </div>
+
+                            <div class="list-group-item d-flex align-items-center justify-content-between py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar">AR</div>
+                                    <div>
+                                        <strong class="d-block text-white">Andrés Rojas</strong>
+                                        <span class="text-secondary small">Órdenes completadas</span>
+                                    </div>
+                                </div>
+                                <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro);">24 órdenes</span>
+                            </div>
+
+                            <div class="list-group-item d-flex align-items-center justify-content-between py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar">JP</div>
+                                    <div>
+                                        <strong class="d-block text-white">Julián Pardo</strong>
+                                        <span class="text-secondary small">Órdenes completadas</span>
+                                    </div>
+                                </div>
+                                <span class="badge
+                                class="badge bg-warning-subtle text-warning border border-warning-subtle">15 órdenes</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
             </div>
-          </div>
-        </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card tarjeta-kpi h-100" role="button">
-            <div class="card-body d-flex align-items-center justify-content-between gap-3">
-            <a href="servicios.html" class="text-decoration-none text-reset d-flex align-items-center justify-content-between gap-3 w-100">
-              <div>
-                <span class="text-secondary small text-uppercase fw-semibold d-block">Servicios realizados</span>
-                <span class="fs-4 fw-bold text-white d-block my-1">41</span>
-                <span class="text-secondary small d-block">Completados en el mes</span>
-              </div>
-              </a>
-              <div class="icono-kpi">
-                <i class="bi bi-box-seam"></i>
-              </div>
+            <!-- 4. Tabla detallada de órdenes de trabajo -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <h2 class="h6 fw-bold mb-0">Detalle de Órdenes de Trabajo</h2>
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis" id="contadorOrdenes">4 órdenes</span>
+                    </div>
+                    <div style="min-width: 260px;">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" id="buscarOrden" class="form-control form-control-sm" placeholder="Buscar por placa, cliente o servicio...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" id="tablaOrdenes">
+                        <thead>
+                            <tr class="text-secondary small text-uppercase">
+                                <th scope="col" class="ps-3">Orden</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Cliente / Motocicleta</th>
+                                <th scope="col">Servicio Realizado</th>
+                                <th scope="col">Técnico</th>
+                                <th scope="col" class="pe-3">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr role="button" data-estado="completadas" data-fecha="2026-11-27">
+                                <td class="ps-3 text-garage fw-semibold">#ORD-1048</td>
+                                <td>27/11/2026</td>
+                                <td>
+                                    <strong class="d-block">Mateo Vargas</strong>
+                                    <span class="text-secondary small">Yamaha MT-03 · KTR-48G</span>
+                                </td>
+                                <td>Sincronización + Filtro de aire</td>
+                                <td>Carlos Mendoza</td>
+                                <td class="pe-3"><span class="badge bg-success-subtle text-success border border-success-subtle">Pagada</span></td>
+                            </tr>
+
+                            <tr role="button" data-estado="completadas" data-fecha="2026-11-26">
+                                <td class="ps-3 text-garage fw-semibold">#ORD-1047</td>
+                                <td>26/11/2026</td>
+                                <td>
+                                    <strong class="d-block">Laura Gómez</strong>
+                                    <span class="text-secondary small">KTM Duke 390 · MNV-92F</span>
+                                </td>
+                                <td>Cambio Kit de Arrastre + Pastillas</td>
+                                <td>Andrés Rojas</td>
+                                <td class="pe-3"><span class="badge bg-success-subtle text-success border border-success-subtle">Pagada</span></td>
+                            </tr>
+
+                            <tr role="button" data-estado="pendientes" data-fecha="2026-11-25">
+                                <td class="ps-3 text-garage fw-semibold">#ORD-1046</td>
+                                <td>25/11/2026</td>
+                                <td>
+                                    <strong class="d-block">Sebastián Ruiz</strong>
+                                    <span class="text-secondary small">Bajaj Dominar 400 · PLX-19D</span>
+                                </td>
+                                <td>Mantenimiento Preventivo 15.000 km</td>
+                                <td>Julián Pardo</td>
+                                <td class="pe-3"><span class="badge bg-warning-subtle text-warning border border-warning-subtle">Pendiente Pago</span></td>
+                            </tr>
+
+                            <tr role="button" data-estado="canceladas" data-fecha="2026-11-24">
+                                <td class="ps-3 text-garage fw-semibold">#ORD-1045</td>
+                                <td>24/11/2026</td>
+                                <td>
+                                    <strong class="d-block">Daniela Torres</strong>
+                                    <span class="text-secondary small">Suzuki Gixxer 250 · RTY-83E</span>
+                                </td>
+                                <td>Diagnóstico sistema eléctrico</td>
+                                <td>Carlos Mendoza</td>
+                                <td class="pe-3"><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Anulada</span></td>
+                            </tr>
+
+                            <tr id="sinResultados" class="d-none">
+                                <td colspan="6" class="text-center text-secondary py-4">
+                                    No hay órdenes que coincidan con el filtro seleccionado.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- 3. Bloque analítico dividido -->
-      <div class="row g-4 mb-4">
-
-        <!-- Ingresos por servicio -->
-        <div class="col-12 col-lg-7">
-          <div class="card h-100">
-            <div class="card-header bg-transparent d-flex justify-content-between align-items-center py-3">
-              <h2 class="h6 fw-bold mb-0">Ingresos por Tipo de Servicio</h2>
-              <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro);">Top 4 Categorías</span>
-            </div>
-            <div class="card-body d-flex flex-column justify-content-between gap-3">
-              <div>
-                <div class="d-flex justify-content-between small mb-1">
-                  <span class="text-secondary">Sincronización e Inyección Electrónica</span>
-                  <span class="text-white fw-semibold">$5.640.000 (38%)</span>
-                </div>
-                <div class="progress" style="height: 8px; background-color: var(--garage-borde);">
-                  <div class="progress-bar" style="width: 38%; background-color: var(--garage-morado);"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="d-flex justify-content-between small mb-1">
-                  <span class="text-secondary">Mantenimiento Preventivo y Cambio de Aceite</span>
-                  <span class="text-white fw-semibold">$4.158.000 (28%)</span>
-                </div>
-                <div class="progress" style="height: 8px; background-color: var(--garage-borde);">
-                  <div class="progress-bar" style="width: 28%; background-color: var(--garage-morado-claro);"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="d-flex justify-content-between small mb-1">
-                  <span class="text-secondary">Kit de Arrastre, Frenos y Suspensión</span>
-                  <span class="text-white fw-semibold">$3.267.000 (22%)</span>
-                </div>
-                <div class="progress" style="height: 8px; background-color: var(--garage-borde);">
-                  <div class="progress-bar bg-success" style="width: 22%;"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="d-flex justify-content-between small mb-1">
-                  <span class="text-secondary">Diagnóstico Eléctrico y Escáner</span>
-                  <span class="text-white fw-semibold">$1.785.000 (12%)</span>
-                </div>
-                <div class="progress" style="height: 8px; background-color: var(--garage-borde);">
-                  <div class="progress-bar bg-warning" style="width: 12%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Productividad técnicos -->
-        <div class="col-12 col-lg-5">
-          <div class="card h-100">
-            <div class="card-header bg-transparent d-flex justify-content-between align-items-center py-3">
-              <h2 class="h6 fw-bold mb-0">Productividad Técnicos</h2>
-              <span class="text-secondary small">Noviembre</span>
-            </div>
-            <div class="list-group list-group-flush">
-              <div class="list-group-item d-flex align-items-center justify-content-between py-3">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="avatar">CM</div>
-                  <div>
-                    <strong class="d-block text-white">Carlos Mendoza</strong>
-                    <span class="text-secondary small">29 órdenes completadas</span>
-                  </div>
-                </div>
-                <span class="badge bg-success-subtle text-success border border-success-subtle">$6.420.000</span>
-              </div>
-
-              <div class="list-group-item d-flex align-items-center justify-content-between py-3">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="avatar">AR</div>
-                  <div>
-                    <strong class="d-block text-white">Andrés Rojas</strong>
-                    <span class="text-secondary small">24 órdenes completadas</span>
-                  </div>
-                </div>
-                <span class="badge" style="background-color: rgba(124, 58, 237, 0.2); color: var(--garage-morado-claro);">$5.180.000</span>
-              </div>
-
-              <div class="list-group-item d-flex align-items-center justify-content-between py-3">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="avatar">JP</div>
-                  <div>
-                    <strong class="d-block text-white">Julián Pardo</strong>
-                    <span class="text-secondary small">15 órdenes completadas</span>
-                  </div>
-                </div>
-                <span class="badge bg-warning-subtle text-warning border border-warning-subtle">$3.250.000</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 4. Tabla detallada de facturación -->
-      <div class="card">
-        <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
-          <div class="d-flex align-items-center gap-2">
-            <h2 class="h6 fw-bold mb-0">Detalle de Órdenes Facturadas</h2>
-            <span class="badge bg-secondary-subtle text-secondary-emphasis" id="contadorOrdenes">4 órdenes</span>
-          </div>
-          <div style="min-width: 260px;">
-            <input type="text" id="buscarOrden" class="form-control form-control-sm" placeholder="Buscar por placa, cliente o servicio...">
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table class="table table-dark table-hover align-middle mb-0" id="tablaOrdenes">
-            <thead>
-              <tr class="text-secondary small text-uppercase">
-                <th class="ps-3">Orden</th>
-                <th>Fecha</th>
-                <th>Cliente / Motocicleta</th>
-                <th>Servicio Realizado</th>
-                <th>Técnico</th>
-                <th>Total</th>
-                <th class="pe-3">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr role="button" data-estado="completadas" data-fecha="2026-11-27">
-                <td class="ps-3 text-garage fw-semibold">#ORD-1048</td>
-                <td>27/11/2026</td>
-                <td>
-                  <strong class="d-block">Mateo Vargas</strong>
-                  <span class="text-secondary small">Yamaha MT-03 · KTR-48G</span>
-                </td>
-                <td>Sincronización + Filtro de aire</td>
-                <td>Carlos Mendoza</td>
-                <td class="fw-semibold">$</td>
-                <td class="pe-3"><span class="badge bg-success-subtle text-success border border-success-subtle">Pagada</span></td>
-              </tr>
-              <tr role="button" data-estado="completadas" data-fecha="2026-11-26">
-                <td class="ps-3 text-garage fw-semibold">#ORD-1047</td>
-                <td>26/11/2026</td>
-                <td>
-                  <strong class="d-block">Laura Gómez</strong>
-                  <span class="text-secondary small">KTM Duke 390 · MNV-92F</span>
-                </td>
-                <td>Cambio Kit de Arrastre + Pastillas</td>
-                <td>Andrés Rojas</td>
-                <td class="fw-semibold">$</td>
-                <td class="pe-3"><span class="badge bg-success-subtle text-success border border-success-subtle">Pagada</span></td>
-              </tr>
-              <tr role="button" data-estado="pendientes" data-fecha="2026-11-25">
-                <td class="ps-3 text-garage fw-semibold">#ORD-1046</td>
-                <td>25/11/2026</td>
-                <td>
-                  <strong class="d-block">Sebastián Ruiz</strong>
-                  <span class="text-secondary small">Bajaj Dominar 400 · PLX-19D</span>
-                </td>
-                <td>Mantenimiento Preventivo 15.000 km</td>
-                <td>Julián Pardo</td>
-                <td class="fw-semibold">$</td>
-                <td class="pe-3"><span class="badge bg-warning-subtle text-warning border border-warning-subtle">Pendiente Pago</span></td>
-              </tr>
-              <tr role="button" data-estado="canceladas" data-fecha="2026-11-24">
-                <td class="ps-3 text-garage fw-semibold">#ORD-1045</td>
-                <td>24/11/2026</td>
-                <td>
-                  <strong class="d-block">Daniela Torres</strong>
-                  <span class="text-secondary small">Suzuki Gixxer 250 · RTY-83E</span>
-                </td>
-                <td>Diagnóstico sistema eléctrico</td>
-                <td>Carlos Mendoza</td>
-                <td class="fw-semibold">$</td>
-                <td class="pe-3"><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Anulada</span></td>
-              </tr>
-              <tr id="sinResultados" class="d-none">
-                <td colspan="7" class="text-center text-secondary py-4">
-                  No hay órdenes que coincidan con el filtro seleccionado.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+        </main>
     </div>
-  </main>
 
-  <!-- Bootstrap 5.3 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Filtro enlazado con Categoría (estado), fechas y buscador -->
-  <script>
-    /* PEGA AQUÍ TU SCRIPT ORIGINAL COMPLETO (me llegó cortado) */
-  </script>
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
