@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel General Admin | Garage Evil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+
+    <!-- SIDEBAR UNIFICADO -->
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold">
+                <span class="text-garage">GARAGE</span> EVIL
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center gap-2 text-white text-decoration-none fw-bold fs-5 pb-3 mb-3 border-bottom">
+                <span class="badge" style="background-color: var(--garage-morado);">GE</span>
+                <span><span class="text-garage">GARAGE</span> EVIL</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
+                <div class="avatar">AD</div>
+                <div class="lh-sm">
+                    <div class="fw-semibold small">Administrador</div>
+                    <div class="text-secondary" style="font-size: 0.75rem;">admin@garageevil.com</div>
+                </div>
+            </div>
+
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active" aria-current="page">
+                        <i class="bi bi-speedometer2 me-2"></i> Panel General
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="clientes.html" class="nav-link">
+                        <i class="bi bi-people me-2"></i> Clientes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="motocicletas.html" class="nav-link">
+                        <i class="bi bi-bicycle me-2"></i> Motocicletas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="citas.html" class="nav-link">
+                        <i class="bi bi-calendar-check me-2"></i> Citas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="servicios.html" class="nav-link">
+                        <i class="bi bi-tools me-2"></i> Servicios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="categorias.html" class="nav-link">
+                        <i class="bi bi-tags me-2"></i> Categorías
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="sub_cateogorias.html" class="nav-link">
+                        <i class="bi bi-diagram-3 me-2"></i> Subcategorías
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="repuestos.html" class="nav-link">
+                        <i class="bi bi-box-seam me-2"></i> Repuestos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="registro.html" class="nav-link">
+                        <i class="bi bi-journal-text me-2"></i> Registro
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reportes.html" class="nav-link">
+                        <i class="bi bi-bar-chart-line me-2"></i> Reportes
+                    </a>
+                </li>
+            </ul>
+
+            <div class="pt-3 border-top">
+                <a href="login.html" class="btn btn-outline-secondary btn-sm w-100">
+                    <i class="bi bi-box-arrow-left me-1"></i> Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contenido">
+        <header class="navbar border-bottom px-4 py-3 sticky-top" style="background-color: var(--garage-superficie);">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+                    <i class="bi bi-list"></i>
+                </button>
+                <span class="fw-semibold fs-5">Panel General</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="text-end lh-sm d-none d-sm-block">
+                    <div class="text-secondary text-uppercase" style="font-size: 0.7rem;">TALLER BOGOTÁ</div>
+                    <div class="fw-semibold small">Hoy</div>
+                </div>
+                <a href="citas.html" class="badge text-decoration-none py-2 px-3" style="background-color: var(--garage-morado);">4 Notificaciones</a>
+            </div>
+        </header>
+
+        <main class="p-3 p-md-4">
+            <!-- 5 KPIs SUPERIORES COMO ACCESOS DIRECTOS -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 mb-4">
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="text-secondary small text-uppercase">Citas Hoy</div>
+                                <div class="fs-3 fw-bold">4</div>
+                                <div class="text-garage small">Ir a agenda →</div>
+                            </div>
+                            <div class="icono-kpi"><i class="bi bi-calendar-event"></i></div>
+                            <a href="citas.html" class="stretched-link" aria-label="Ir a Citas"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="text-secondary small text-uppercase">Clientes</div>
+                                <div class="fs-3 fw-bold">10</div>
+                                <div class="text-garage small">Ver directorio →</div>
+                            </div>
+                            <div class="icono-kpi"><i class="bi bi-people"></i></div>
+                            <a href="clientes.html" class="stretched-link" aria-label="Ir a Clientes"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="text-secondary small text-uppercase">Motocicletas</div>
+                                <div class="fs-3 fw-bold">148</div>
+                                <div class="text-garage small">2 en taller ahora →</div>
+                            </div>
+                            <div class="icono-kpi"><i class="bi bi-bicycle"></i></div>
+                            <a href="motocicletas.html" class="stretched-link" aria-label="Ir a Motocicletas"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="text-secondary small text-uppercase">Repuestos</div>
+                                <div class="fs-3 fw-bold">48</div>
+                                <div class="text-garage small">4 stock bajo →</div>
+                            </div>
+                            <div class="icono-kpi"><i class="bi bi-box-seam"></i></div>
+                            <a href="repuestos.html" class="stretched-link" aria-label="Ir a Repuestos"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="text-secondary small text-uppercase">Órdenes Mes</div>
+                                <div class="fs-3 fw-bold text-garage">41</div>
+                                <div class="text-secondary small">Ver reportes →</div>
+                            </div>
+                            <div class="icono-kpi"><i class="bi bi-bar-chart-line"></i></div>
+                            <a href="reportes.html" class="stretched-link" aria-label="Ir a Reportes"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE CENTRAL DIVIDIDO -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <div class="card h-100 position-relative">
+                        <div class="card-header d-flex justify-content-between align-items-center py-3">
+                            <h2 class="h6 fw-bold mb-0">CITAS DE HOY</h2>
+                            <a href="citas.html" class="text-garage small fw-bold text-decoration-none stretched-link">GESTIONAR CITAS →</a>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="text-secondary small fw-semibold">08:00</span>
+                                    <div>
+                                        <div class="fw-semibold">Carlos Morales</div>
+                                        <div class="text-secondary small">Honda CB500F · Mantenimiento General</div>
+                                    </div>
+                                </div>
+                                <span class="badge" style="background-color: var(--garage-morado);">EN PROGRESO</span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="text-secondary small fw-semibold">09:00</span>
+                                    <div>
+                                        <div class="fw-semibold">Andrea Rojas</div>
+                                        <div class="text-secondary small">Yamaha MT-07 · Cambio de aceite</div>
+                                    </div>
+                                </div>
+                                <span class="badge text-bg-warning">PENDIENTE</span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="text-secondary small fw-semibold">10:00</span>
+                                    <div>
+                                        <div class="fw-semibold">Julián Pérez</div>
+                                        <div class="text-secondary small">Suzuki GN125 · Revisión de frenos</div>
+                                    </div>
+                                </div>
+                                <span class="badge text-bg-success">COMPLETADO</span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="text-secondary small fw-semibold">14:00</span>
+                                    <div>
+                                        <div class="fw-semibold">Sofía Herrera</div>
+                                        <div class="text-secondary small">Kawasaki Z400 · Cambio de llantas</div>
+                                    </div>
+                                </div>
+                                <span class="badge text-bg-warning">PENDIENTE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card h-100 position-relative">
+                        <div class="card-header d-flex justify-content-between align-items-center py-3">
+                            <h2 class="h6 fw-bold mb-0">RESUMEN DE SERVICIOS</h2>
+                            <a href="servicios.html" class="text-garage small fw-bold text-decoration-none stretched-link">VER SERVICIOS →</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-secondary">PENDIENTE</span>
+                                    <span class="text-warning fw-bold">4</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-warning" style="width: 55%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-secondary">EN PROGRESO</span>
+                                    <span class="text-garage fw-bold">1</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" style="width: 20%; background-color: var(--garage-morado);"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-secondary">COMPLETADO</span>
+                                    <span class="text-success fw-bold">3</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-success" style="width: 35%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-secondary">CANCELADO</span>
+                                    <span class="text-danger fw-bold">1</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-danger" style="width: 15%;"></div>
+                                </div>
+                            </div>
+
+                            <h3 class="h6 fw-bold border-top pt-3 mb-3">MECÁNICOS ACTIVOS</h3>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar" style="width: 30px; height: 30px; font-size: 0.75rem;">CM</span>
+                                    <span class="small">Carlos Mendoza</span>
+                                </div>
+                                <span class="text-secondary small">2 citas</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar" style="width: 30px; height: 30px; font-size: 0.75rem;">AR</span>
+                                    <span class="small">Andrés Rojas</span>
+                                </div>
+                                <span class="text-secondary small">1 cita</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar" style="width: 30px; height: 30px; font-size: 0.75rem;">JP</span>
+                                    <span class="small">Julián Pardo</span>
+                                </div>
+                                <span class="text-secondary small">2 citas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE INFERIOR: ACCESOS DIRECTOS A CATÁLOGO E INVENTARIO -->
+            <div class="row row-cols-1 row-cols-md-4 g-3">
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-tags text-garage me-2"></i>Categorías</span>
+                                <span class="badge text-bg-secondary">4 activas</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Motor, Lubricación, Frenos, Transmisión...</p>
+                            <a href="categorias.html" class="stretched-link" aria-label="Ir a Categorías"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-diagram-3 text-garage me-2"></i>Subcategorías</span>
+                                <span class="badge text-bg-secondary">7 registradas</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Pistones, Empaques, Aceites 4T, Pastillas...</p>
+                            <a href="sub_cateogorias.html" class="stretched-link" aria-label="Ir a Subcategorías"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-box-seam text-garage me-2"></i>Inventario</span>
+                                <span class="badge text-bg-danger">4 por agotar</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Aceite Motul 10W40, Pastillas NS200...</p>
+                            <a href="repuestos.html" class="stretched-link" aria-label="Ir a Repuestos"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card tarjeta-kpi h-100 position-relative">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-journal-text text-garage me-2"></i>Bitácora</span>
+                                <span class="badge text-bg-secondary">12 hoy</span>
+                            </div>
+                            <p class="text-secondary small mb-0">Historial de movimientos del sistema...</p>
+                            <a href="registro.html" class="stretched-link" aria-label="Ir a Registro"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
